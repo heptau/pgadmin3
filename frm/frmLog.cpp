@@ -31,6 +31,8 @@
 #include <wx/msw/ole/automtn.h>
 #endif
 
+wxMutex s_mutexDBReading;
+wxSemaphore s_goRead(0,1);
 
 WX_DEFINE_OBJARRAY(RemoteConnArray2);
 
@@ -230,20 +232,33 @@ void frmLog::OnFind(wxCommandEvent& event) {
 }
 void frmLog::OnHelp(wxCommandEvent& event) {
 
-    wxMessageBox(wxString::FromUTF8("Для включения фильтра нужно:\n"
-        " Щелкнуть правой кнопкой мыши по полю.Для инверсии фильтра нужно удерживать Ctrl.\n"
-        " Выбрать значение в контекстном меню заголовка колонки.\n"
-        " Там отображаются 20 самых частых значения в колонке с указанием количества этих значений.\n"
-        " Ввести в поле значения для фильтра, выделить это значение и нажать Enter.\n"
-        " Для фильтра используется только выделенный текст.\n"
-        " Такой фильтр будет работать на поиск выделенного вхождения в поле.\n"
-        " Если в выделенной строке первым символом будет \"!\" то фильтр инверсируется.\n"
-        "\n"
-        "Shift+KeyUP,Shift+KeyDOWN - переход на запись с тем же sql_state.\n"
-        "Alt+KeyUP,Alt+KeyDOWN     - переход на запись с другим sql_state.\n"
-        "Ctrl + S                  - отправка строки лога по почте Outlook. \n"
-        "                          Шаблон письма в файле mail.template в первых двух строках шаблона можно указать адреса которые будут подставляться в письмо.\n"
-    ));
+		int x=50;
+		int y=50;
+		this->ClientToScreen(&x,&y);
+		wxPoint screenPos(x,y);
+		wxString helpstr=R"(
+<p>
+Для включения фильтра можно:<br>
+ 1. Щелкнуть правой кнопкой мыши по полю.Для инверсии фильтра нужно удерживать Ctrl.<br>
+ 2. Выбрать значение в контекстном меню заголовка колонки.<br>
+    Там отображаются 20 самых частых значения в колонке с указанием количества этих значений.<br>
+ 3. Ввести в поле значения для фильтра, выделить это значение и нажать Enter.<br>
+    Для фильтра используется <b>только выделенный текст</b>.<br>
+    Такой фильтр будет работать на поиск выделенного вхождения в поле.<br>
+    Если в выделенной строке первым символом будет <b>!</b> то фильтр инвертируется.
+</p>
+<p>Если при открытии окна удерживать <b>Shift</b> то файл с фильтрами не будет загружен и применён.</p>
+<p> Клавиатурные команды для работы с логом:</p>
+<pre>
+<b>Shift+KeyUP,Shift+KeyDOWN</b> - переход на запись с тем же sql_state.
+<b>Alt+KeyUP,Alt+KeyDOWN</b>     - переход на запись с другим sql_state.
+<b>Ctrl+S</b>                    - отправка строки лога по почте Outlook. 
+   Шаблон письма в файле mail.template в первых двух строках шаблона можно указать адреса 
+   которые будут подставляться в письмо.
+</pre>
+)";
+		showHelpHtml((wxWindow *)winMain,helpstr,screenPos, wxSize(450,300));
+
 }
 
 void frmLog::OnSetGroup(wxCommandEvent& event)
@@ -707,7 +722,8 @@ void frmLog::seticon(bool errflag) {
 
     SetIcon(ico);
 }
-wxSize MywxAuiDefaultTabArt::GetTabSize(wxAuiTabArtDCType& dc,
+#if !wxCHECK_VERSION(3,3,0)
+wxSize MywxAuiDefaultTabArt::GetTabSize(wxDC& dc,
     wxWindow* wnd,
     const wxString& caption,
     const wxBitmapBundle& bitmap,
@@ -769,16 +785,6 @@ void MywxAuiDefaultTabArt::DrawTab(wxDC& dc,
     wxRect* out_button_rect,
     int* x_extent)
 {
-#if wxCHECK_VERSION(3, 3, 0)
-    // wx 3.3 hid these behind a private pimpl (see SetColour()/
-    // SetActiveColour() overrides in frmLog.h) -- shadow the names locally
-    // so the rest of this function (kept identical to the wx 3.2 codepath)
-    // doesn't need to change.
-    const wxColour& m_baseColour = m_myBaseColour;
-    const wxColour& m_activeColour = m_myActiveColour;
-    const wxPen& m_borderPen = m_myBorderPen;
-    const wxPen& m_baseColourPen = m_myBaseColourPen;
-#endif
     wxCoord normal_textx, normal_texty;
     wxCoord selected_textx, selected_texty;
     wxCoord texty;
@@ -1045,6 +1051,7 @@ void MywxAuiDefaultTabArt::DrawTab(wxDC& dc,
     dc.DestroyClippingRegion();
 
 }
+#endif
 frmLog::frmLog(frmMain *form, const wxString &_title, pgServer *srv) : pgFrame(NULL, _title)
 {
 
@@ -1065,7 +1072,9 @@ frmLog::frmLog(frmMain *form, const wxString &_title, pgServer *srv) : pgFrame(N
 
     m_notebook = new wxAuiNotebook( this, wxID_ANY, wxDefaultPosition, wxDefaultSize,0 );
     m_notebook->SetFont(settings->GetSystemFont());
+#if !wxCHECK_VERSION(3,3,0)    
     MywxAuiDefaultTabArt* art = new MywxAuiDefaultTabArt();
+#endif
     wxPanel* testPanel = new wxPanel(m_notebook, wxID_ANY);
     //BuildDataViewCtrl(testPanel, Page_Test);
     my_view = new MyDataViewCtrl(testPanel, wxID_ANY, wxDefaultPosition,
@@ -1232,7 +1241,9 @@ frmLog::frmLog(frmMain *form, const wxString &_title, pgServer *srv) : pgFrame(N
     
     settingPanel->SetSizerAndFit(zeroPanelSz2);
     m_notebook->AddPage(settingPanel, "Settings");
+#if !wxCHECK_VERSION(3,3,0)
     m_notebook->SetArtProvider(art);
+#endif
     //m_notebook->SetSelectedFont(settings->GetSystemFont());
     //m_notebook->SetNormalFont(settings->GetSystemFont());
     

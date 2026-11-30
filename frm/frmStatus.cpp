@@ -51,7 +51,7 @@
 #include "images/down.pngc"
 #include "images/up.pngc"
 #include "images/server_status.pngc"
-#include "images/warning_amber_48dp.pngc"
+#include "images/warning_amber_36dp.pngc"
 
 #include <algorithm>
 #include "utils/FunctionPGHelper.h"
@@ -433,7 +433,7 @@ frmStatus::frmStatus(frmMain *form, const wxString &_title, pgConn *conn) : pgFr
     toolBar->AddTool(MNU_ROLLBACK, wxEmptyString, GetBundleSVG(delete_png_bmp, "drop.svg", FromDIP(wxSize(32, 32))), _("Rollback transaction"), wxITEM_NORMAL);
     toolBar->AddSeparator();
     toolBar->AddTool(MNU_CLEAR_FILTER_SERVER_STATUS, wxEmptyString, GetBundleSVG(sortfilterclear_png_bmp, "sortfilterclear.svg", FromDIP(wxSize(32, 32))), _("Clear filter"), wxITEM_NORMAL);
-    toolBar->AddTool(MNU_SET_FILTER_HIGHLIGHT_STATUS, wxEmptyString, GetBundleSVG(warning_amber_48dp_png_bmp, "warning_amber_48dp.svg", FromDIP(wxSize(32, 32))), _("Highlight items only"), wxITEM_NORMAL);
+    toolBar->AddTool(MNU_SET_FILTER_HIGHLIGHT_STATUS, wxEmptyString, GetBundleSVG(warning_amber_36dp_png_bmp, "warning_amber_36dp.svg", FromDIP(wxSize(32, 32))), _("Highlight items only"), wxITEM_NORMAL);
     toolBar->AddSeparator();
     cbLogfiles = new wxComboBox(toolBar, CTL_LOGCBO, wxT(""), wxDefaultPosition, wxDefaultSize, 0, NULL,
                                 wxCB_READONLY | wxCB_DROPDOWN);
@@ -2309,7 +2309,7 @@ void * ExecuteThread::Entry() {
             SQL_exec sq;
             SQL_exec *ppp;
             {
-                wxCriticalSectionLocker lock(gs_critsect);
+                wxCriticalSectionLocker lock( theParent->gs_critsect);
                 ppp=arr_point+index;
                 sq.conn=ppp->conn;
                 sq.query=ppp->query;
@@ -2318,7 +2318,7 @@ void * ExecuteThread::Entry() {
             }
             pgSet *dataSet1 = NULL;
             {
-                wxCriticalSectionLocker lock(thread_execute);
+                wxCriticalSectionLocker lock(theParent->thread_execute);
                 dataSet1 = sq.conn->ExecuteSet(sq.query,false);
                 if (TestDestroy()) {
                     if (dataSet1) delete dataSet1;
@@ -2327,7 +2327,7 @@ void * ExecuteThread::Entry() {
             }
             
             {
-                wxCriticalSectionLocker lock(gs_critsect);
+                wxCriticalSectionLocker lock(theParent->gs_critsect);
                 ppp->end=wxGetLocalTimeMillis().GetValue();
                 ppp->result=dataSet1;
                 ppp->isExecute=false;
@@ -4676,8 +4676,8 @@ void frmStatus::OnTimerHintLog(wxTimerEvent& event)
                 // 
                 wxString key = "content";
                 wxPoint p = m;
-                p.x = p.x + 5;
-                p.y = p.y + 5;
+                auto tp=GetTipPlacement(logList,lastmousewin);
+                p=tp.mouse;
                 PreviewHtml v;
                 wxString tt = v.Preview(s, fmtpreview::CSV);
                 s = tt;
@@ -4694,32 +4694,9 @@ void frmStatus::OnTimerHintLog(wxTimerEvent& event)
                 if (m_Popup && m_Popup->IsValid()) {
                     //m_PopupHelp->UpdateWindowUI(true);
                     wxSize top_sz = m_Popup->GetSizePopup();
-                    wxPoint posScreen;
-                    wxSize sizeScreen;
-                    const int displayNum = wxDisplay::GetFromPoint(p);
-                    if (displayNum != wxNOT_FOUND)
-                    {
-                        const wxRect rectScreen = wxDisplay(displayNum).GetGeometry();
-                        posScreen = rectScreen.GetPosition();
-                        sizeScreen = rectScreen.GetSize();
-                    }
-                    else // outside of any display?
-                    {
-                        // just use the primary one then
-                        posScreen = wxPoint(0, 0);
-                        sizeScreen = wxGetDisplaySize();
-                    }
-                    wxSize top_new(top_sz);
-                    wxPoint oldp(p);
-                    if (p.x + top_new.x > sizeScreen.x) p.x = sizeScreen.x - top_new.x - 20;
-                    if (p.y + top_new.y > sizeScreen.y) p.y = sizeScreen.y - top_new.y - 20;
-                    if (oldp == p) p.x = p.x + 20;
+                    p=FitTooltip(tp.mouse, top_sz, tp.bounds);
                     m_Popup->Move(p);
-                    //wxRect r = m_Popup->GetScreenRect();
-                    //m_PopupHelp->Position(p, wxSize(0, 17));
                     m_Popup->Popup();
-                    //wxPopupTransientWindow
-                    
                 }
 
             }
@@ -4737,6 +4714,7 @@ void frmStatus::OnMoveMouseLog(wxMouseEvent& event)
 //	logListPopupMenu = nav->GetPopupMenu();
     wxPoint mp = event.GetPosition();
     lastmouse = wxGetMousePosition();
+    lastmousewin =event.GetPosition();
     int flags = wxLIST_HITTEST_ONITEMLABEL;
     long item=logList->HitTest(mp,flags);
     //logList->PopupMenu(logListPopupMenu, event.GetPoint());
@@ -4759,6 +4737,7 @@ void frmStatus::OnRightClickLogGrid(wxListEvent& event)
 {
     delayHitLog->Stop();
     lastmouse = wxGetMousePosition();
+    lastmousewin = event.GetPoint();
     wxTimerEvent tm(*refreshUITimer);
     //logList->GetItem();
     //int flags = wxLIST_HITTEST_ONITEMLABEL;

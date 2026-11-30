@@ -5,6 +5,26 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- PostgreSQL 19 support: new `pg_publication` / `pg_subscription` options,
+  `autovacuum_parallel_workers`, and `wait_event` handling (merged from upstream master).
+- Query tool: the Graphical Query Builder tab is hidden and the toolbar was updated
+  (merged from upstream master).
+
+### Changed
+- Log viewer supports dark mode; HighlightColour corrected for dark mode in grids;
+  the "Live Tuples" row-count marker is always shown (merged from upstream master).
+- Server status windows keep their critical sections per window, so several
+  "Server status" windows are safer to use at once (merged from upstream master).
+- wx 3.3 compatibility is now handled upstream (explain canvas wheel scrolling,
+  log-view tab art); our local workarounds in those files were dropped in favour of it.
+
+### Fixed
+- Context help: the `pghelp` path is checked before use.
+- Access to `pg_shdescription` / `pg_shseclabel` is checked (no error report without rights).
+- Boolean option values are quoted correctly in generated SQL.
+- `SECURITY DEFINER` is set correctly for procedures.
+
 ## [2026.11.04]
 
 ### Fixed

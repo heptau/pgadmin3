@@ -30,8 +30,8 @@
 #include "log/MyDataViewCtrl.h"
 #include <wx/thread.h>
 
-static wxMutex s_mutexDBReading;
-static wxSemaphore s_goRead(0,1);
+extern wxMutex s_mutexDBReading;
+extern wxSemaphore s_goRead;
 class RemoteConn2
 {
 public:
@@ -87,25 +87,13 @@ enum
 #endif
 
 #define FLAG_MAX_LINE 9999999999
-// wx 3.3 renamed wxAuiDefaultTabArt to wxAuiFlatTabArt (kept as a #define
-// alias for source compat) and made it non-copyable, and moved GetTabSize()
-// to take a wxReadOnlyDC instead of a wxDC. Keep building against wx 3.2
-// (Windows/Linux) unaffected by gating on the wx version.
-#if wxCHECK_VERSION(3, 3, 0)
-typedef wxReadOnlyDC wxAuiTabArtDCType;
-#else
-typedef wxDC wxAuiTabArtDCType;
-#endif
+#if !wxCHECK_VERSION(3,3,0)
 class MywxAuiDefaultTabArt : public wxAuiDefaultTabArt
 {
 public:
     MywxAuiDefaultTabArt() :wxAuiDefaultTabArt(){};
     MywxAuiDefaultTabArt* Clone() wxOVERRIDE {
-#if wxCHECK_VERSION(3, 3, 0)
-        return new MywxAuiDefaultTabArt();
-#else
         return new MywxAuiDefaultTabArt(*this);
-#endif
     }
     virtual void DrawTab(wxDC& dc,
         wxWindow* wnd,
@@ -115,7 +103,7 @@ public:
         wxRect* out_tab_rect,
         wxRect* out_button_rect,
         int* x_extent) wxOVERRIDE;
-    virtual    wxSize GetTabSize(wxAuiTabArtDCType& dc,
+    virtual    wxSize GetTabSize(wxDC& dc,
         wxWindow* wnd,
         const wxString& caption,
         const wxBitmapBundle& bitmap,
@@ -123,28 +111,8 @@ public:
         int close_button_state,
         int* x_extent)  wxOVERRIDE;
 
-#if wxCHECK_VERSION(3, 3, 0)
-    // wx 3.3's wxAuiFlatTabArt moved m_baseColour/m_activeColour/m_borderPen/
-    // m_baseColourPen (used by our custom DrawTab()) behind a private pimpl,
-    // so cache our own copies whenever the AUI framework sets them.
-    void SetColour(const wxColour& colour) wxOVERRIDE {
-        wxAuiDefaultTabArt::SetColour(colour);
-        m_myBaseColour = colour;
-        m_myBaseColourPen = wxPen(colour);
-        m_myBorderPen = wxPen(colour.ChangeLightness(75));
-    }
-    void SetActiveColour(const wxColour& colour) wxOVERRIDE {
-        wxAuiDefaultTabArt::SetActiveColour(colour);
-        m_myActiveColour = colour;
-    }
-
-    wxColour m_myBaseColour = *wxWHITE;
-    wxColour m_myActiveColour = *wxWHITE;
-    wxPen m_myBorderPen;
-    wxPen m_myBaseColourPen;
-#endif
 };
-
+#endif
 class MyThread : public wxThread
 {
     typedef struct info_files {
@@ -168,7 +136,7 @@ public:
             //logfileLength.Add(0);
             //len.Add(0);
             RemoteConn2* po = (RemoteConn2*)&conArray[i];
-            wxString db = po->conn->GetDbname();
+            //wxString db = po->conn->GetDbname();
             m_conArray.Add(po);
             
         }
