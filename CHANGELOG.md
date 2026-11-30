@@ -5,6 +5,8 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.11.30]
+
 ### Added
 - PostgreSQL 19 support: new `pg_publication` / `pg_subscription` options,
   `autovacuum_parallel_workers`, and `wait_event` handling (merged from upstream master).
