@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" itemscope itemtype="https://schema.org/SoftwareApplication">
+<html lang="ja">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,6 +49,7 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": "https://pgadmin3.80.cz/#software",
   "name": "pgAdmin III",
   "alternateName": "pgAdmin3",
   "operatingSystem": "macOS (Apple Silicon arm64), Linux, Windows",
@@ -56,6 +57,7 @@
   "applicationSubCategory": "PostgreSQL Administration Tool",
   "description": "Classic native desktop PostgreSQL administration and development platform. Community fork of the original pgAdmin III with native macOS port for Apple Silicon.",
   "url": "https://pgadmin3.80.cz/",
+  "mainEntityOfPage": {"@id": "https://pgadmin3.80.cz/#website"},
   "downloadUrl": "https://github.com/heptau/pgadmin3/releases",
   "softwareHelp": "https://github.com/heptau/pgadmin3/blob/main/AGENTS.md",
   "license": "https://opensource.org/licenses/postgresql",
@@ -85,6 +87,26 @@
   "memoryRequirements": "64 MB",
   "storageRequirements": "50 MB",
   "releaseNotes": "https://github.com/heptau/pgadmin3/blob/main/CHANGELOG.md"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://pgadmin3.80.cz/#website",
+  "name": "pgAdmin III",
+  "alternateName": "pgAdmin3",
+  "url": "https://pgadmin3.80.cz/",
+  "description": "Official website of the community fork of pgAdmin III — the classic native desktop PostgreSQL administration tool, with a native macOS (Apple Silicon) build.",
+  "inLanguage": "ja",
+  "publisher": {
+    "@type": "Organization",
+    "name": "heptau",
+    "url": "https://github.com/heptau"
+  },
+  "about": {
+    "@id": "https://pgadmin3.80.cz/#software"
+  }
 }
 </script>
 <link rel="stylesheet" href="../assets/site.css?v=20260925">
