@@ -5,6 +5,8 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.08]
+
 ### Security
 - Role SQL pane: the role name is now quoted in the granted-privileges query. Before,
   a role named e.g. `x'; ALTER ROLE ... SUPERUSER; --` (createable by any CREATEROLE
