@@ -573,3 +573,17 @@ picks up this work next — treat this as a running log, not final docs.
   param byte length in `pgQueryThread.cpp:~861`, unbounded token loops when
   parsing a malformed `sample.dat` (`WaitSample.cpp:~569`), and the AI Chat
   has no API-key/Authorization header support.
+- 2026-12-08: Upstream (`levinsv/pgadmin3`) **force-pushed `master`** — the
+  old tip `4748595` and 4 merge/exe commits were rewritten. Local `master`
+  was moved with `git branch -f master upstream/master` (it never carries
+  local commits) and merged into `main`. Upstream also **stopped tracking
+  `x64/*`** (`.gitignore` now has `x64/*`; Windows builds go to a "Last
+  Windows build" GitHub release instead). This fork **keeps `x64/Release`
+  tracked** — `macos/build_app.sh` bundles `x64/Release/i18n` and
+  `textcompare_report.template`, and `windows/package_release.sh` zips the
+  folder — so on merges resolve those modify/delete conflicts with
+  `git checkout HEAD -- x64` and stage changes there with `git add -f`.
+  The `.exe` was taken from upstream's last committed build (`843fb6e`).
+  The `changelog.md` vs `CHANGELOG.md` case conflict also **overwrites
+  `CHANGELOG.md` on disk** on macOS: after `git rm --cached changelog.md`,
+  run `git checkout HEAD -- CHANGELOG.md` before porting the new entries.

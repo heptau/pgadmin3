@@ -24,7 +24,28 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   from a commit other than the tag, validates the sha256 before writing the cask; the app
   bundle no longer ships `.DS_Store` files.
 
+### Added
+- Configurable highlight colours (merged from upstream master): text-diff HTML export
+  backgrounds (`bgremovecolor`/`bgaddcolor` and their `*dark` variants, under the
+  `ctlSQLBox` JSON node) and the background of found text in the object browser and
+  query results (`colorSelectFind`/`colorSelectFinddark`, under `ctlSQLGrid`).
+
+### Changed
+- Query result cells: content is truncated to 500 characters on screen (unless it
+  contains a newline) and ellipsized; faster rendering on Linux GTK (merged from
+  upstream master).
+- Windows: `x64/Release/pgAdmin3.exe` updated to upstream's last committed build
+  (includes the issue #62 fix). Upstream no longer tracks `x64/Release` (Windows builds
+  are published as a "Last Windows build" GitHub release there); this fork keeps the
+  directory tracked because the macOS bundle and the Windows release zip are built
+  from it.
+
 ### Fixed
+- Connecting as a user without `pg_read_all_settings` no longer fails on
+  `current_setting('log_filename')` (issue #62, merged from upstream master).
+- PostgreSQL 9.6 compatibility: a column named `next` without `AS` broke a query on 9.6
+  (issue #61); parameter lists are sorted by name for stable output (merged from
+  upstream master).
 - macOS: stored passwords go to `~/.pgpass` (what libpq reads), not
   `~/Library/Preferences/.pgpass`.
 - Log viewer / server status log: 4-byte UTF-8 characters (emoji) no longer hang the log
