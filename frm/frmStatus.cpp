@@ -2790,7 +2790,9 @@ void frmStatus::OnRefreshLogTimer(wxTimerEvent &event)
         if (log_queue.IsOk()) log_queue.Clear();
 
         logThread = new ReadLogThread(logconn, this,&log_queue);
-        if (logThread->Create() != wxTHREAD_NO_ERROR)
+        // Entry() keeps a PG_READ_BUFFER (~500 KB) buffer on its stack; the
+        // default secondary-thread stack is only 512 KB on macOS.
+        if (logThread->Create(4 * 1024 * 1024) != wxTHREAD_NO_ERROR)
         {
             wxLogError(wxT("Can’t create log thread!"));
             delete logThread;
@@ -3701,10 +3703,10 @@ void ReadLogThread::readLogFile(wxString logfileName, long& lenfile, long& logfi
                         utf8charLen = 2;
                     else if (c >> 4 == 0xE)
                         utf8charLen = 3;
-                    else if (c >> 5 == 0x1E)
+                    else if (c >> 3 == 0x1E)   // 11110xxx: 4-byte sequence
                         utf8charLen = 4;
                     else
-                        utf8charLen = 0;
+                        utf8charLen = 1;          // bad utf8 lead byte: skip it as a single byte
                     // bad utf8 format
                     shift = 0;
                     unichar = c;

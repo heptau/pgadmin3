@@ -59,8 +59,9 @@ CSSHTunnelThread::CSSHTunnelThread(const wxString tunnelhost, const wxString rem
 	m_listensock = -1, m_sock = -1;
 	m_session = NULL;
 
-	memset(m_keyboard_interactive_pwd, 0 , strlen(m_keyboard_interactive_pwd));
-	strncpy(m_keyboard_interactive_pwd, (const char *)password.mb_str(wxConvUTF8), password.Length());
+	// Bound by the buffer size (not the character count) and always NUL-terminate.
+	memset(m_keyboard_interactive_pwd, 0, sizeof(m_keyboard_interactive_pwd));
+	strncpy(m_keyboard_interactive_pwd, (const char *)password.mb_str(wxConvUTF8), sizeof(m_keyboard_interactive_pwd) - 1);
 }
 
 CSSHTunnelThread::~CSSHTunnelThread(void)

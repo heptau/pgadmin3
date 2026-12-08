@@ -1083,13 +1083,17 @@ void pgAdmin3::InitAppPaths()
 			wxMkDir(newdir,wxS_IRUSR|wxS_IWUSR|wxS_IXUSR);
 
 			if (wxDir::Exists(olddatadir)) {
-				if (!wxShell(wxString::Format("cp -r %s/* %s",olddatadir,newdir))) {
-					wxLogError(wxString::Format("Error copy dirictory 'cp -r %s %s'",olddatadir,newdir));
+				// Single-quote paths for /bin/sh (a home dir may contain spaces
+				// or shell metacharacters). "dir/." also copies dotfiles such
+				// as .pgadminfavourites/.pgadminmacros, which "dir/*" skipped.
+				auto shq = [](const wxString &v) { wxString t = v; t.Replace("'", "'\\''"); return "'" + t + "'"; };
+				if (!wxShell("cp -r " + shq(olddatadir + "/.") + " " + shq(newdir))) {
+					wxLogError("Error copy dirictory 'cp -r %s %s'", olddatadir, newdir);
 					dataDir=wxFileName::GetHomeDir() + sepPath + "postgresql";
 
 				} else {
-					wxShell(wxString::Format("mv %s %s",olddatadir,olddatadir+"-no_use"));
-					wxShell(wxString::Format("mv ~/.pgadmin3autoreplace %s",newdir+"/pgadmin_autoreplace.xml"));
+					wxShell("mv " + shq(olddatadir) + " " + shq(olddatadir+"-no_use"));
+					wxShell("mv " + shq(wxFileName::GetHomeDir() + "/.pgadmin3autoreplace") + " " + shq(newdir+"/pgadmin_autoreplace.xml"));
 				}
 			}
 

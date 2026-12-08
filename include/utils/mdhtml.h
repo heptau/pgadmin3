@@ -105,7 +105,7 @@ static wxString ConvertInline(const wxString& src, size_t from, size_t to,
             if (cb != wxString::npos && cb + 1 < to && src[cb + 1] == wxT('(')) {
                 size_t cp = src.find(wxT(')'), cb + 2);
                 if (cp != wxString::npos && cp <= to) {
-                    out << wxT("<img src=\"") << src.Mid(cb + 2, cp - cb - 2)
+                    out << wxT("<img src=\"") << HtmlEscape(src.Mid(cb + 2, cp - cb - 2))
                         << wxT("\" alt=\"") << HtmlEscape(src.Mid(i + 2, cb - i - 2))
                         << wxT("\">");
                     i = cp + 1;

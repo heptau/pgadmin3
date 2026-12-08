@@ -103,9 +103,9 @@ pgObject *edbPackageVariable::Refresh(ctlTree *browser, const wxTreeItemId item)
 	if (coll)
 	{
 		if (coll->GetConnection()->EdbMinimumVersion(8, 2))
-			packageVariable = packageVariableFactory.CreateObjects(coll, 0, wxT("\n   AND varname='") + GetName() + wxT("'"));
+			packageVariable = packageVariableFactory.CreateObjects(coll, 0, wxT("\n   AND varname=") + coll->qtDbString(GetName()));
 		else
-			packageVariable = packageVariableFactory.CreateObjects(coll, 0, wxT("\n   AND eltname='") + GetName() + wxT("'"));
+			packageVariable = packageVariableFactory.CreateObjects(coll, 0, wxT("\n   AND eltname=") + coll->qtDbString(GetName()));
 	}
 
 	return packageVariable;

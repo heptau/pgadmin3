@@ -371,7 +371,7 @@ wxString pgRole::GetSql(ctlTree *browser)
 
 				if (parameter != wxT("search_path") && parameter != wxT("temp_tablespaces"))
 				{
-					sql += wxT("\n  SET ") + parameter + wxT(" = '") + value + wxT("';\n");
+					sql += wxT("\n  SET ") + parameter + wxT(" = ") + qtDbString(value) + wxT(";\n");
 				}
 				else
 				{
@@ -460,7 +460,7 @@ wxT("    /* Outros objetos */\n")
 wxT("    select 'object'::text as type, object_name||'( '||object_type||')' as objname, grantor, grantee, privilege_type\n")
 wxT("    from information_schema.role_usage_grants\n")
 wxT("    where object_type <> 'COLLATION' and object_type <> 'DOMAIN'\n")
-wxT(") aa where aa.grantee='")+GetName()+("' group by type,objname,grantee order by 1,2;\n");
+wxT(") aa where aa.grantee=")+qtDbString(GetName())+wxT(" group by type,objname,grantee order by 1,2;\n");
 	//pgSet *roles = GetConnection()->ExecuteSet(query);
 	
 	sql+=FillOwnedGrant(winMain->GetBrowser(),query );

@@ -670,7 +670,7 @@ bool ExternProcessDialog::Execute(int step, bool finalStep)
 	process = new sysProcess(this);
 	process->SetEnvironment(environment);
 
-	processID = wxExecute(GetCmd(step), wxEXEC_ASYNC, process);
+	processID = process->Execute(GetCmd(step));
 
 	if (processID)
 	{

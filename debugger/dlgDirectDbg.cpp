@@ -819,7 +819,7 @@ void dlgDirectDbg::ResultArgsUpdateError(wxCommandEvent &_ev)
 		m_thread = NULL;
 	}
 
-	wxLogError(_ev.GetString());
+	wxLogError(wxT("%s"), _ev.GetString());
 
 	grdParams->Enable(true);
 	btnDebug->Enable(true);

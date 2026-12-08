@@ -649,7 +649,16 @@ wxString pgConn::EncryptPassword(const wxString &user, const wxString &password)
 	char *chrPassword;
 	wxString strPassword;
 
-	chrPassword = PQencryptPassword(password.mb_str(*conv), user.mb_str(*conv));
+	// Let libpq pick the algorithm from the server's password_encryption
+	// (scram-sha-256 by default since PG14). Servers older than 10 don't
+	// support SCRAM, so keep the legacy MD5 verifier for them.
+	chrPassword = NULL;
+	if (conn && BackendMinimumVersion(10, 0))
+		chrPassword = PQencryptPasswordConn(conn, password.mb_str(*conv), user.mb_str(*conv), NULL);
+	if (!chrPassword)
+		chrPassword = PQencryptPassword(password.mb_str(*conv), user.mb_str(*conv));
+	if (!chrPassword)
+		return wxEmptyString;
 	strPassword = wxString::FromAscii(chrPassword);
 
 	PQfreemem(chrPassword);

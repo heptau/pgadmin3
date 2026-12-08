@@ -273,7 +273,7 @@ void frmImport::OnOK(wxCommandEvent &ev)
 		{
 			wxString msg;
 			msg.Printf(_("The file %s doesn't exist.\nPlease select a valid file."), pickerImportfile->GetPath().c_str());
-			wxLogError(msg);
+			wxLogError(wxT("%s"), msg);
 			return;
 		}
 

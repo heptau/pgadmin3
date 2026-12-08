@@ -195,6 +195,8 @@ sed -e "s/@PGADMIN3_VERSION@/${PGADMIN3_VERSION:-0.0.0}/" \
 
 # Unsigned binaries need at least an ad-hoc signature to run on Apple Silicon,
 # and copying/install_name_tool invalidates whatever signature was there.
+# Never ship Finder metadata or other junk picked up by the cp -R copies above.
+find "$APP_DIR" \( -name '.DS_Store' -o -name '._*' \) -type f -delete
 codesign --force --deep --sign - "$APP_DIR"
 
 echo "Done: $APP_DIR"

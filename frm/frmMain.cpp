@@ -1491,10 +1491,9 @@ void frmMain::StartMsg(const wxString &msg)
 	wxBeginBusyCursor();
 	stopwatch.Start(0);
 
-	// Create a copy of the message, with %'s escaped for wxLogStatus
-	wxString logmsg = timermsg;
-	logmsg.Replace(wxT("%"), wxT("%%"));
-	wxLogStatus(logmsg);
+	// Pass the message as an argument, never as the format string (a
+	// single-argument wxLogStatus() is a format string on wx 3.2 but not on 3.3)
+	wxLogStatus(wxT("%s"), timermsg);
 
 	statusBar->SetStatusText(timermsg, 1);
 	statusBar->SetStatusText(wxT(""), 2);
@@ -1562,7 +1561,7 @@ void frmMain::SetItemBackgroundColour(wxTreeItemId item, wxColour colour)
 #if defined(HAVE_OPENSSL_CRYPTO) || defined(HAVE_GCRYPT)
 void frmMain::OnSSHTunnelEvent(wxCommandEvent &event)
 {
-	wxLogError(event.GetString());
+	wxLogError(wxT("%s"), event.GetString());
 }
 #endif
 

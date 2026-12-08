@@ -24,6 +24,9 @@ public:
 	bool Run(const wxString &exec);
 	void Abort();
 	void SetEnvironment(const wxArrayString &environment);
+	// Start 'exec' asynchronously with the environment given to
+	// SetEnvironment() applied to the child only.
+	long Execute(const wxString &exec);
 	wxString ReadInputStream();
 	wxString ReadErrorStream();
 	void WriteOutputStream(const wxString &out);
@@ -33,6 +36,8 @@ public:
 private:
 	int pid;
 	wxMBConv &m_conv;
+	wxExecuteEnv m_env;
+	bool m_hasEnv;
 	void OnTerminate(int pid, int status) const;
 	wxString ReadStream(wxInputStream *input);
 };

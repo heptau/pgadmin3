@@ -559,3 +559,17 @@ picks up this work next — treat this as a running log, not final docs.
   deleted the vendored libssh2 sources/headers (`libssh2/`,
   `include/libssh2/`), so nothing is outstanding there. The mac build does
   not define `HAVE_OPENSSL_CRYPTO`, so SSH tunnelling stays compiled out.
+- 2026-12-08: Bug/security audit (4 parallel read-only audits, findings verified
+  by hand, fixes listed under `[Unreleased]` in CHANGELOG.md). Notable for
+  future work: `sysProcess::SetEnvironment()` now only fills a `wxExecuteEnv`
+  for the child — start processes with `sysProcess::Execute()`, never
+  `wxSetEnv()` (frm/plugins.cpp still uses wxSetEnv + wxUnsetEnv, left as is).
+  `commandLineCleanOption(..., true)` doubles backslashes on non-Windows only
+  (wxExecute splits Unix-style there; Windows splitting treats `\` literally).
+  Single-argument `wxLogError(str)` is a format string on wx 3.2 but not on
+  3.3 — always write `wxLogError("%s", str)`. Not fixed (reported only):
+  call-tip byte/char index mix-up in `ctlSQLBox.cpp:~1010`, `unsigned short`
+  field offsets in `include/log/Storage.h` (rows > 64K chars garble), debugger
+  param byte length in `pgQueryThread.cpp:~861`, unbounded token loops when
+  parsing a malformed `sample.dat` (`WaitSample.cpp:~569`), and the AI Chat
+  has no API-key/Authorization header support.

@@ -323,6 +323,8 @@ void* MyThread::Entry() {
             m_addNewRows.Clear();
             m_serversName.Clear();
             m_startRowsSevers.Clear();
+            if (m_resetFiles.exchange(false))
+                readfiles.clear();
             getFilename();
         }
         
@@ -333,7 +335,7 @@ void* MyThread::Entry() {
     return NULL;
 }
 void MyThread::ResetInfoFiles() {
-    readfiles.clear();
+    m_resetFiles = true;
 }
 bool MyThread::SetLimitFiles(int limit) {
     if (limit != limitfiles) {
@@ -530,10 +532,10 @@ void MyThread::readLogFile(info_files &inf,
                         utf8charLen = 2;
                     else if (c >> 4 == 0xE)
                         utf8charLen = 3;
-                    else if (c >> 5 == 0x1E)
+                    else if (c >> 3 == 0x1E)   // 11110xxx: 4-byte sequence
                         utf8charLen = 4;
                     else
-                        utf8charLen = 0;
+                        utf8charLen = 1;          // bad utf8 lead byte: skip it as a single byte
                     // bad utf8 format
                 }
                 pos++;

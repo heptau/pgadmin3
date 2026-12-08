@@ -577,7 +577,7 @@ wxString pgDatabase::GetSql(ctlTree *browser)
 
 				if (parameter != wxT("search_path") && parameter != wxT("temp_tablespaces"))
 				{
-					sql += wxT("\n  SET ") + parameter + wxT(" = '") + value + wxT("';\n");
+					sql += wxT("\n  SET ") + parameter + wxT(" = ") + qtDbString(value) + wxT(";\n");
 				}
 				else
 				{

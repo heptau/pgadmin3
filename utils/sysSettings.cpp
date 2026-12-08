@@ -872,6 +872,11 @@ wxString sysSettings::GetConfigFile(configFileName cfgname)
 			fname += wxT("\\pgpass.conf");
 		}
 #else
+#ifdef __WXMAC__
+			// GetUserConfigDir() is ~/Library/Preferences on macOS, but
+			// libpq (and pg_dump etc.) only ever read ~/.pgpass.
+			fname = wxGetHomeDir();
+#endif
 			fname += wxT("/.pgpass");
 		}
 #endif

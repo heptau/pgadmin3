@@ -1190,9 +1190,10 @@ wxString ExecProcess(const wxString &cmd)
 	{
 		char buffer[1024];
 		int cnt;
-		while ((cnt = fread(buffer, 1, 1024, f)) > 0)
+		while ((cnt = fread(buffer, 1, sizeof(buffer), f)) > 0)
 		{
-			res += wxString::FromAscii(buffer);
+			// buffer is not NUL-terminated: only use the bytes actually read
+			res += wxString::FromAscii(buffer, cnt);
 		}
 		pclose(f);
 	}
@@ -1407,6 +1408,14 @@ wxString commandLineCleanOption(const wxString &option, bool schemaObject)
 
 	if (schemaObject)
 	{
+#ifndef __WXMSW__
+		// wxExecute() splits the command line Unix-style on non-Windows
+		// platforms, where a backslash escapes the next character. Escape
+		// backslashes first, otherwise an object name ending in '\' would
+		// unescape the closing quote and let the rest of the name inject
+		// extra command-line options into pg_dump/pg_restore.
+		tmp.Replace(wxT("\\"), wxT("\\\\"));
+#endif
 		// Replace double-quote with slash & double-quote
 		tmp.Replace(wxT("\""), wxT("\\\""));
 	}

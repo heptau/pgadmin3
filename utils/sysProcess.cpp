@@ -23,6 +23,7 @@ sysProcess::sysProcess(wxEvtHandler *evh, wxMBConv &conv)
 	: wxProcess(evh), m_conv(conv)
 {
 	pid = 0;
+	m_hasEnv = false;
 	Redirect();
 }
 
@@ -44,19 +45,34 @@ sysProcess *sysProcess::Create(const wxString &exec, wxEvtHandler *evh, wxArrayS
 
 bool sysProcess::Run(const wxString &exec)
 {
-	pid = wxExecute(exec, wxEXEC_ASYNC, this);
-	return (pid != 0);
+	return Execute(exec) != 0;
 }
 
 
+// Variables such as PGPASSWORD are passed to the child process only. They
+// used to be set with wxSetEnv() on pgAdmin's own process, where they stayed
+// for the rest of the session: libpq connections and other child processes
+// started later then silently picked up another server's password.
 void sysProcess::SetEnvironment(const wxArrayString &environment)
 {
+	if (!m_hasEnv)
+	{
+		wxGetEnvMap(&m_env.env);
+		m_hasEnv = true;
+	}
 	size_t i;
 	for (i = 0 ; i < environment.GetCount() ; i++)
 	{
 		wxString str = environment.Item(i);
-		wxSetEnv(str.BeforeFirst('='), str.AfterFirst('='));
+		m_env.env[str.BeforeFirst('=')] = str.AfterFirst('=');
 	}
+}
+
+
+long sysProcess::Execute(const wxString &exec)
+{
+	pid = wxExecute(exec, wxEXEC_ASYNC, this, m_hasEnv ? &m_env : NULL);
+	return pid;
 }
 
 

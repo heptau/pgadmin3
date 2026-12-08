@@ -27,8 +27,8 @@ SHA_ARM="$2"
 OUTPUT_DIR="${3:-${REPO_ROOT}/build-macos/dist/Casks}"
 OUTPUT_FILE="${OUTPUT_DIR}/pgadmin3.rb"
 
-if [ -z "$SHA_ARM" ]; then
-	echo "error: empty sha256" >&2
+if ! [[ "$SHA_ARM" =~ ^[0-9a-f]{64}$ ]]; then
+	echo "error: invalid sha256: '${SHA_ARM}'" >&2
 	exit 1
 fi
 

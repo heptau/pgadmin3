@@ -73,6 +73,7 @@ wxString FunctionPGHelper::getDBinfoKeyword(wxString objname, bool islower)  {
             if (!a.IsEmpty()) {
                 tmp=objname.BeforeFirst('(');
                 a=a.substr(0,a.Len()-1);
+                a.Replace("'", "''");
             } else a="%";
             make_identifier(tmp,s,n,islower);
             if (s.IsEmpty()) {

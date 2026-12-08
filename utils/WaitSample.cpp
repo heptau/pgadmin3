@@ -237,6 +237,7 @@ int WaitSample::GetHomeInterval(int timeEnd, int AggrigateInterval) {
 	Sample sa;
 	if (timeEnd == -1) {
 		// end smp
+		if (smp.empty()) return 0;
 		sa = smp.back();
 		timeEnd = sa.btime;
 	}
@@ -256,6 +257,7 @@ int WaitSample::GetHomeInterval(int timeEnd, int AggrigateInterval) {
 }
 int WaitSample::getPositionByTime(int time) {
 	if (time < 0) time = 0;
+	if (smp.empty()) return 0;   // callers loop "while (ps < smp.size())"
 	int max = smp.size() - 1;
 	int min = 0;
 	int i = (max - min) / 2;
@@ -424,11 +426,11 @@ int WaitSample::GetGroupingData(int timeEnd, int needCountGroup, int groupInterv
 
 	int homeInt = GetHomeInterval(timeEnd, groupInterval);
 	Sample sa;
-	if (timeEnd == -1) {
+	if (timeEnd == -1 && !smp.empty()) {
 		sa = smp.back();
 		timeEnd = sa.btime;
 	}
-	int idx = getPositionByTime(timeEnd);
+	int idx = smp.empty() ? -1 : getPositionByTime(timeEnd);
 	for (size_t i = 0; i < summary.size(); i++) summary[i] = 0;
 	Values.clear();
 	xAxisValue.clear();

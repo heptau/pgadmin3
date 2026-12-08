@@ -892,7 +892,7 @@ wxString dlgRole::GetSql()
 
 			if (newVar != wxT("search_path") && newVar != wxT("temp_tablespaces"))
 			{
-				sql += wxT("\n  SET ") + newVar + wxT(" = '") + newVal + wxT("';\n");
+				sql += wxT("\n  SET ") + newVar + wxT(" = ") + qtDbString(newVal) + wxT(";\n");
 			}
 			else
 			{

@@ -5,6 +5,39 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+- Role SQL pane: the role name is now quoted in the granted-privileges query. Before,
+  a role named e.g. `x'; ALTER ROLE ... SUPERUSER; --` (createable by any CREATEROLE
+  user) ran extra SQL with the privileges of whoever selected it in the browser.
+- Role/database `SET` parameter values, the serial-column lookup in `pgColumn` and the
+  EDB package-variable filter are quoted with `qtDbString`.
+- Backup/Restore: `PGPASSWORD`/`PGSSL*` are passed only to the pg_dump/pg_restore child
+  process; they used to stay in pgAdmin's own environment for the rest of the session
+  and leak into later connections and child processes.
+- Backup/Restore: object names are escaped so that a crafted table/schema name can no
+  longer inject extra pg_dump/pg_restore options (non-Windows); restore of a single
+  function/table/index/trigger/schema now quotes the name (fixes names with spaces).
+- Role passwords set from the Role/User dialogs use the server's `password_encryption`
+  (SCRAM-SHA-256 on PG 14+) instead of always MD5.
+- AI Chat: image URLs in model output are HTML-escaped.
+- `macos/publish_release.sh`: releases only from `main`, refuses to build a resumed release
+  from a commit other than the tag, validates the sha256 before writing the cask; the app
+  bundle no longer ships `.DS_Store` files.
+
+### Fixed
+- macOS: stored passwords go to `~/.pgpass` (what libpq reads), not
+  `~/Library/Preferences/.pgpass`.
+- Log viewer / server status log: 4-byte UTF-8 characters (emoji) no longer hang the log
+  reader; the server-status log thread gets a 4 MB stack (its 500 KB buffer could overflow
+  the 512 KB macOS default); the log file list is no longer cleared concurrently with the
+  reader thread.
+- Buffer over-read in `ExecProcess` (service start/stop), SSH keyboard-interactive password
+  buffer overflow, `delete` vs `delete[]` in result-grid sorting, empty-sample crash in
+  Top Activity, quoted arguments in function help lookup, a leaked AI Chat client, and
+  server/SSH error messages used as format strings.
+- Linux config migration quotes paths for the shell and also copies dotfiles
+  (favourites, macros).
+
 ## [2026.11.30]
 
 ### Added

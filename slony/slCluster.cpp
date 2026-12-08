@@ -253,7 +253,7 @@ pgConn *slCluster::GetNodeConn(frmMain *form, long nodeId, bool create)
 							server->Connect(form, server->GetStorePwd());
 							if (!server->GetConnected())
 							{
-								wxLogError(server->GetLastError());
+								wxLogError(wxT("%s"), server->GetLastError());
 								return NULL;
 							}
 						}

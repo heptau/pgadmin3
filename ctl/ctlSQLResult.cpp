@@ -1268,7 +1268,7 @@ int sqlResultTable::sortColumns()
 		 }
 	};
 	std::sort(maplines,maplines+GetNumberRows(),sorter(cols,this));
-	for (int i=0;i<MAX_COL_SORT;i++) if (cols[i]!=NULL) delete cols[i];
+	for (int i=0;i<MAX_COL_SORT;i++) if (cols[i]!=NULL) delete[] cols[i];
 	use_map=true;
 	return 0;
 }

@@ -14,6 +14,7 @@
 
 // wxWindows headers
 #include <wx/wx.h>
+#include <atomic>
 #include <wx/image.h>
 #include <wx/listctrl.h>
 #include <wx/notebook.h>
@@ -181,6 +182,9 @@ private:
 	bool m_seticon = false;
     wxString namepage;
     std::map<wxString, info_files> readfiles;
+    // Set from the UI thread; the worker clears readfiles itself, so the map
+    // is never modified concurrently with getFilename().
+    std::atomic<bool> m_resetFiles{false};
     int limitfiles = 1;
     //
     //wxArrayString logfileName;

@@ -8,7 +8,10 @@ public:
         ctlChat(wxWindow *parent,frmQuery *frm);
         bool RequestClose();
         ~ctlChat() {
-
+                // Only free the client when no request is in flight: a pending
+                // wxWebRequest would still deliver events to it.
+                if (m_client && !m_client->IsBusy())
+                        delete m_client;
         };
 bool SendText(const wxString text);
 wxString GetNameChat();

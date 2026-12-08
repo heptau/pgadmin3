@@ -61,6 +61,13 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
 	exit 1
 fi
 
+# ── Guard: releases are cut from `main` only (`master` tracks upstream) ─────
+CURRENT_BRANCH="$(git symbolic-ref --short -q HEAD || true)"
+if [ "$CURRENT_BRANCH" != "main" ]; then
+	echo "Error: releases must be made from 'main' (current: '${CURRENT_BRANCH:-detached HEAD}')."
+	exit 1
+fi
+
 # Deliberately NOT using `gh repo view`'s auto-detection here: with both
 # `origin` (this fork) and `upstream` (the repo this fork pulls from, which
 # the user has no write access to) configured, gh's repo-resolution
@@ -206,7 +213,7 @@ if gh release view "$TAG" --repo "$REPO_SLUG" >/dev/null 2>&1; then
 	echo "==> GitHub release ${TAG} already exists -- skipping build/zip/creation."
 	SHA_ARM="$(gh api "repos/${REPO_SLUG}/releases/tags/${TAG}" --jq \
 		".assets[] | select(.name == \"${ZIP_NAME}\") | .digest" | sed 's/^sha256://')"
-	if [ -z "$SHA_ARM" ]; then
+	if ! [[ "$SHA_ARM" =~ ^[0-9a-f]{64}$ ]]; then
 		echo "Error: release ${TAG} exists but has no '${ZIP_NAME}' asset -- can't"
 		echo "determine its checksum for the Homebrew cask. Inspect it manually:"
 		echo "  https://github.com/${REPO_SLUG}/releases/tag/${TAG}"
@@ -219,6 +226,14 @@ if gh release view "$TAG" --repo "$REPO_SLUG" >/dev/null 2>&1; then
 		gh release upload "$TAG" --repo "$REPO_SLUG" "$WIN_ZIP_PATH"
 	fi
 else
+	# Resuming with no GitHub release yet: the binary is built from HEAD, so
+	# HEAD must be exactly the tagged commit, or the released binary would not
+	# match the tagged source.
+	if [ "$RESUMING" = 1 ] && [ "$(git rev-parse "${TAG}^{commit}")" != "$(git rev-parse HEAD)" ]; then
+		echo "Error: resuming ${TAG}, but HEAD is not the tagged commit. Check out"
+		echo "the tag (or delete the tag and the CHANGELOG promotion) and retry."
+		exit 1
+	fi
 	echo "==> Building (this may take a while)..."
 	make build
 	echo "==> Re-stamping Info.plist with version ${VERSION}..."
