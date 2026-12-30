@@ -598,3 +598,7 @@ picks up this work next — treat this as a running log, not final docs.
   Added 8 strings to all 45 catalogs. Upstream code can be tested without the GUI menu
   by linking a small `wxApp` against `build-macos/libpgAdmin3_lib.a` with `HOME` set to
   a temp dir (keeps the real preferences untouched).
+- 2026-12-30: `macos/build_app.sh` copies `include/images/*.svg` into
+  `Contents/SharedSupport/svg`, where `GetBundleSVG()` finds them. A new toolbar icon
+  needs an SVG there too, otherwise the small embedded PNG is scaled up (blurry on
+  Retina). Our SVGs are minified and differ from upstream's `pkg/svg`.

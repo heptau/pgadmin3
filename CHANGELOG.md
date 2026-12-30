@@ -19,6 +19,9 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - F1 on the `ctlSQLGrid` node in Options opens an HTML help page (Russian only so far).
 
 ### Changed
+- macOS: the app bundle ships the SVG toolbar icons, so toolbars are sharp on Retina displays
+  (before, 16x16 bitmaps were scaled up). The auto-commit/transaction icons got their white
+  background back and stay readable in dark mode.
 - "Edit data": a right click on the header of an unselected row selects that row first, so
   Copy/Paste/Delete in the menu work right away; Copy is also available for read-only data
   (upstream issues #25, #34).

@@ -155,6 +155,12 @@ if [ -d "$REPO_ROOT/pkg/themes" ]; then
 	cp -R "$REPO_ROOT/pkg/themes" "$SHAREDSUPPORT_DIR/themes"
 fi
 
+# Toolbar icons. GetBundleSVG() looks for <dataDir>/svg/<name>.svg and falls
+# back to the embedded 16x16 PNGs, which are blurry when scaled up on Retina.
+rm -rf "$SHAREDSUPPORT_DIR/svg"
+mkdir -p "$SHAREDSUPPORT_DIR/svg"
+cp "$REPO_ROOT"/include/images/*.svg "$SHAREDSUPPORT_DIR/svg/"
+
 if [ -f "$REPO_ROOT/x64/Release/textcompare_report.template" ]; then
 	cp "$REPO_ROOT/x64/Release/textcompare_report.template" "$SHAREDSUPPORT_DIR/"
 fi
