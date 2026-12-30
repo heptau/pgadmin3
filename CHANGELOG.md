@@ -5,6 +5,8 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.30]
+
 ### Added
 - Options > Browser: "The password storage strategy" (merged from upstream): `.pgpass` only,
   `.pgpass` + the system secret storage (Keychain on macOS), or secret storage only, with an
