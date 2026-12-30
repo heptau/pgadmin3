@@ -251,7 +251,7 @@ frmEditGrid::frmEditGrid(frmMain *form, const wxString &_title, pgConn *_conn, p
 	wxString perspective;
 	settings->Read(wxT("frmEditGrid/Perspective-") + wxString(FRMEDITGRID_PERSPECTIVE_VER), &perspective, FRMEDITGRID_DEFAULT_PERSPECTIVE);
 	if (!wxGetKeyState(WXK_SHIFT))
-		manager.LoadPerspective(perspective, true);
+		LoadLayout(perspective);
 
 	// and reset the captions for the current language
 	manager.GetPane(wxT("toolBar")).Caption(_("Tool bar"));
@@ -382,9 +382,26 @@ void frmEditGrid::OnAuiUpdate(wxAuiManagerEvent &event)
 	event.Skip();
 }
 
+// Saved (and the built-in default) layouts carry the toolbar size of the time they were
+// made, e.g. for 16x16 icons, which cuts off the current icons. Keep the positions, but
+// let wxAUI compute the size of the toolbar dock from the real toolbar.
+void frmEditGrid::LoadLayout(const wxString &perspective)
+{
+	const wxString dockKey = wxT("dock_size(1,10,0)=");
+	wxString layout = perspective;
+	int pos = layout.Find(dockKey);
+	if (pos != wxNOT_FOUND)
+		layout = layout.Left(pos) + layout.Mid(pos).AfterFirst('|');
+
+	manager.LoadPerspective(layout, false);
+	manager.GetPane(wxT("toolBar")).BestSize(toolBar->GetBestSize());
+	manager.GetPane(wxT("limitBar")).BestSize(cbLimit->GetBestSize());
+	manager.Update();
+}
+
 void frmEditGrid::OnDefaultView(wxCommandEvent &event)
 {
-	manager.LoadPerspective(FRMEDITGRID_DEFAULT_PERSPECTIVE, true);
+	LoadLayout(FRMEDITGRID_DEFAULT_PERSPECTIVE);
 
 	// Reset the captions for the current language
 	manager.GetPane(wxT("toolBar")).Caption(_("Tool bar"));
@@ -432,24 +449,29 @@ void frmEditGrid::SetLimit(const int rowlimit)
 
 void frmEditGrid::OnLabelRightClick(wxGridEvent &event)
 {
+	// A right click on the header of a row that isn't selected selects it first,
+	// so that the menu always works with the row under the mouse.
+	int row = event.GetRow();
+	if (row >= 0 && row < sqlGrid->GetNumberRows() && sqlGrid->GetNumberCols() > 0 &&
+	        sqlGrid->GetSelectedRows().Index(row) == wxNOT_FOUND)
+	{
+		sqlGrid->SetGridCursor(row, wxMax(sqlGrid->GetGridCursorCol(), 0));
+		if (sqlGrid->GetGridCursorRow() != row)
+			return; // storing the edited row failed, stay on it
+		sqlGrid->SelectRow(row);
+	}
+
 	wxMenu *xmenu = new wxMenu();
 	wxArrayInt rows = sqlGrid->GetSelectedRows();
 	xmenu->Append(MNU_COPY, _("&Copy"), _("Copy selected cells to clipboard."));
 	xmenu->Append(MNU_PASTE, _("&Paste"), _("Paste data from the clipboard."));
 	xmenu->Append(MNU_DELETE, _("&Delete"), _("Delete selected rows."));
 
-	if ((rows.GetCount()) && (!sqlGrid->IsCurrentCellReadOnly()))
-	{
-		xmenu->Enable(MNU_COPY, true);
-		xmenu->Enable(MNU_DELETE, true);
-		xmenu->Enable(MNU_PASTE, true);
-	}
-	else
-	{
-		xmenu->Enable(MNU_COPY, false);
-		xmenu->Enable(MNU_DELETE, false);
-		xmenu->Enable(MNU_PASTE, false);
-	}
+	// Copying is fine for read-only data, too. Delete follows the toolbar button, because
+	// OnDelete() does nothing when that is disabled (e.g. for the last, empty row).
+	xmenu->Enable(MNU_COPY, rows.GetCount() > 0);
+	xmenu->Enable(MNU_DELETE, rows.GetCount() > 0 && toolBar->GetToolEnabled(MNU_DELETE));
+	xmenu->Enable(MNU_PASTE, rows.GetCount() > 0 && !sqlGrid->IsCurrentCellReadOnly());
 	sqlGrid->PopupMenu(xmenu);
 }
 

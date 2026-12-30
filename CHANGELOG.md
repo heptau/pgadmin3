@@ -19,10 +19,17 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - F1 on the `ctlSQLGrid` node in Options opens an HTML help page (Russian only so far).
 
 ### Changed
+- "Edit data": a right click on the header of an unselected row selects that row first, so
+  Copy/Paste/Delete in the menu work right away; Copy is also available for read-only data
+  (upstream issues #25, #34).
 - An empty `colorWithNewLine` turns off the background of cells with line breaks.
 
 ### Fixed
 - Subscriptions could not be listed on PostgreSQL 10-14 (upstream issue #62).
+- "Edit data": toolbar icons were cut off, because the saved and the default window layout
+  still carried the toolbar height for 16x16 icons (upstream issue #63).
+- Query tool: Paste / Ctrl-V no longer gets disabled when the clipboard can't be read at the
+  moment the window is activated (Windows, Wayland; likely cause of upstream issue #28).
 - Fixes on top of the merged upstream code: markers and the marker filter follow the sort
   order; a cell such as `1e999999999` no longer allocates gigabytes in the preview; no
   doubled line breaks in the autovacuum preview; the help page opens from a path with spaces.

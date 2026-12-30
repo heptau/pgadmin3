@@ -284,6 +284,7 @@ private:
 	void OnUndo(wxCommandEvent &event);
 	void OnCellChange(wxGridEvent &event);
 	void OnGridSelectCells(wxGridRangeSelectEvent &event);
+	void LoadLayout(const wxString &perspective);
 	void OnEditorShown(wxGridEvent &event);
 	void OnEditorHidden(wxGridEvent &event);
 	void OnKey(wxKeyEvent &event);
