@@ -631,7 +631,7 @@ bool pgServer::GetPasswordIsStored()
 				wxSecretStore store = wxSecretStore::GetDefault();
 				if ( store.IsOk() )
 				{
-					wxSecretValue secret(str.substr(seeklen));
+					wxSecretValue secret(unescapePgPass(str.substr(seeklen)));
 					if (issecret && !store.Save("pgadmin3/"+seekStr, username, secret) )
 						wxLogWarning("Failed to save credentials to the system secret store.");
 				}

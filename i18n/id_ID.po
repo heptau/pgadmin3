@@ -27049,3 +27049,37 @@ msgstr "Bagian URL obrolan"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Prompt sistem"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Strategi penyimpanan password"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Strategi penyimpanan password:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Strategi penyimpanan password telah diubah dari\n\"%s\" ke \"%s\".\n Apakah Anda ingin menyalin password dari .pgpass ke penyimpanan rahasia?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Hanya .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + penyimpanan rahasia"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Hanya penyimpanan rahasia"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Disimpan: %d, dilewati: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Tidak ada sel bertanda yang ditemukan."

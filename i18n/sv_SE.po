@@ -23432,3 +23432,37 @@ msgstr "Chattens URL-del"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Systemprompt"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Strategi för lösenordslagring"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Strategi för lösenordslagring:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Strategin för lösenordslagring har ändrats från\n\"%s\" till \"%s\".\n Vill du kopiera lösenord från .pgpass till det säkra lagret?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Endast .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + säkert lager"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Endast säkert lager"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Sparade: %d, överhoppade: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Inga markerade celler hittades."

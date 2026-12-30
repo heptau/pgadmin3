@@ -21525,3 +21525,37 @@ msgstr "چیٹ URL کا حصہ"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "سسٹم پرامپٹ"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "پاس ورڈ ذخیرہ کرنے کی حکمت عملی"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "پاس ورڈ ذخیرہ کرنے کی حکمت عملی:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "پاس ورڈ ذخیرہ کرنے کی حکمت عملی تبدیل ہوئی:\n\"%s\" سے \"%s\"۔\n کیا آپ .pgpass سے پاس ورڈ خفیہ ذخیرے میں کاپی کرنا چاہتے ہیں؟"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "صرف .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + خفیہ ذخیرہ"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "صرف خفیہ ذخیرہ"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "محفوظ: %d، چھوڑے گئے: %d۔"
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "کوئی نشان زد خانہ نہیں ملا۔"

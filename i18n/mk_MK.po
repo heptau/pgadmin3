@@ -16705,3 +16705,37 @@ msgstr "Дел од URL на разговорот"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Системски промпт"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Стратегија за чување лозинки"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Стратегија за чување лозинки:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Стратегијата за чување лозинки е променета од\n\"%s\" во \"%s\".\n Дали сакате да ги копирате лозинките од .pgpass во тајното складиште?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Само .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + тајно складиште"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Само тајно складиште"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Зачувани: %d, прескокнати: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Не се пронајдени означени ќелии."

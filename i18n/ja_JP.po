@@ -33805,3 +33805,37 @@ msgstr "チャットURLパス"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "システムプロンプト"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "パスワードの保存方法"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "パスワードの保存方法:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "パスワードの保存方法が変更されました:\n\"%s\" から \"%s\"。\n .pgpass のパスワードをシークレットストレージにコピーしますか?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr ".pgpass のみ"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + シークレットストレージ"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "シークレットストレージのみ"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "保存: %d 件、スキップ: %d 件。"
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "マークされたセルが見つかりません。"

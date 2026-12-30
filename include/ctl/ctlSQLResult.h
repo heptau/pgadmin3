@@ -80,6 +80,7 @@ public:
 	void OnKeyChar(wxKeyEvent& event);
 	void OnKeyUp(wxKeyEvent& event);
 	wxString SetFilter(int row,int col,bool reverse);
+	int GetDataRow(int row) override;
 
 	wxArrayString colNames;
 	wxArrayString colTypes;

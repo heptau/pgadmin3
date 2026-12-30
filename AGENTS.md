@@ -587,3 +587,14 @@ picks up this work next — treat this as a running log, not final docs.
   The `changelog.md` vs `CHANGELOG.md` case conflict also **overwrites
   `CHANGELOG.md` on disk** on macOS: after `git rm --cached changelog.md`,
   run `git checkout HEAD -- CHANGELOG.md` before porting the new entries.
+- 2026-12-30: Merged 16 upstream commits (up to `f8989c4`, v1.27.1) into `main`.
+  Kept ours: `CMakeLists.txt` packaging block, `config.h`/`include/version.h` version
+  strings, no `pkg/i18n` (translations live in `i18n/` + `x64/Release/i18n`).
+  Upstream's `pkg/docs/<locale>/` page was moved to `app-docs/<locale>/`, which
+  `macos/build_app.sh` bundles as `docs/`. `svgPath` is declared but never set in this
+  fork; `GetBundleSVG()` uses `loadPath/svg` instead. Fixed on top of upstream (re-check
+  on the next merge): `ctlSQLGrid::GetDataRow()` maps sorted rows for cell markers,
+  exponent limit in `ExponentialToPlain()`, `unescapePgPass()` for the secret store.
+  Added 8 strings to all 45 catalogs. Upstream code can be tested without the GUI menu
+  by linking a small `wxApp` against `build-macos/libpgAdmin3_lib.a` with `HOME` set to
+  a temp dir (keeps the real preferences untouched).

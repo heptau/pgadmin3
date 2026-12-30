@@ -31818,3 +31818,37 @@ msgstr "Sohbet URL kısmı"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Sistem istemi"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Şifre saklama stratejisi"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Şifre saklama stratejisi:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Şifre saklama stratejisi değiştirildi:\n\"%s\" -> \"%s\".\n Şifreleri .pgpass dosyasından gizli depoya kopyalamak istiyor musunuz?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Yalnızca .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + gizli depo"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Yalnızca gizli depo"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Kaydedilen: %d, atlanan: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "İşaretli hücre bulunamadı."

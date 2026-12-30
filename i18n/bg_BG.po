@@ -24427,3 +24427,37 @@ msgstr "Част от URL на чата"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Системен промпт"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Стратегия за съхранение на пароли"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Стратегия за съхранение на пароли:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Стратегията за съхранение на пароли е променена от\n\"%s\" на \"%s\".\n Искате ли да копирате паролите от .pgpass в защитеното хранилище?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Само .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + защитено хранилище"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Само защитено хранилище"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Записани: %d, пропуснати: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Няма намерени маркирани клетки."

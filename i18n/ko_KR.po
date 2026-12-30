@@ -33138,3 +33138,37 @@ msgstr "채팅 URL 부분"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "시스템 프롬프트"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "패스워드 저장 방식"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "패스워드 저장 방식:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "패스워드 저장 방식이 변경되었습니다:\n\"%s\"에서 \"%s\"(으)로.\n .pgpass의 패스워드를 보안 저장소로 복사하시겠습니까?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr ".pgpass만"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + 보안 저장소"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "보안 저장소만"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "저장: %d, 건너뜀: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "표시된 셀이 없습니다."

@@ -26741,3 +26741,37 @@ msgstr "Tērzēšanas URL daļa"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Sistēmas uzvedne"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Paroļu glabāšanas stratēģija"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Paroļu glabāšanas stratēģija:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Paroļu glabāšanas stratēģija ir mainīta no\n\"%s\" uz \"%s\".\n Vai vēlaties kopēt paroles no .pgpass uz slepeno krātuvi?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Tikai .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + slepenā krātuve"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Tikai slepenā krātuve"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Saglabātas: %d, izlaistas: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Nav atrasta neviena atzīmēta šūna."

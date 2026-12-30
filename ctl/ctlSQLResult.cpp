@@ -24,6 +24,9 @@
 #include "frm/frmPlot.h"
 #include "ctl/SourceViewDialog.h"
 #include "utils/align/AlignWrap.h"
+#include "utils/strcheck.h"
+#include <wx/stopwatch.h>
+#include <unordered_set>
 
 ctlSQLResult::ctlSQLResult(wxWindow *parent, pgConn *_conn, wxWindowID id, const wxPoint &pos, const wxSize &size)
 	: ctlSQLGrid(parent, id, pos, size)
@@ -32,7 +35,7 @@ ctlSQLResult::ctlSQLResult(wxWindow *parent, pgConn *_conn, wxWindowID id, const
 	thread = NULL;
 
 	SetTable(new sqlResultTable(), true);
-	
+
 	EnableEditing(false);
 	SetSizer(new wxBoxSizer(wxVERTICAL));
 	cg=GetGridLineColour();
@@ -185,7 +188,7 @@ void ctlSQLResult::DisplayData(bool single)
 	 */
 	wxGridTableMessage *msg;
 	sqlResultTable *table = (sqlResultTable *)GetTable();
-	
+
 	msg = new wxGridTableMessage(table, wxGRIDTABLE_NOTIFY_ROWS_DELETED, 0, GetNumberRows());
 	ProcessTableMessage(*msg);
 	delete msg;
@@ -207,11 +210,11 @@ void ctlSQLResult::DisplayData(bool single)
 	    if (row%2==0) {
 			    wxGridCellAttr* pAttr = new wxGridCellAttr;
 			    pAttr->SetBackgroundColour(colorodd);
-				
+
 				pAttr->SetAlignment(h,v);
 				SetRowAttr(row,pAttr);
 		}
-		
+
 	}
 	}
 	table->isplan=false;
@@ -221,7 +224,7 @@ void ctlSQLResult::DisplayData(bool single)
 		table->isplan=true;
 		FullArrayCollapseRowsPlan(false);
 	} else FullArrayCollapseRowsPlan(true);
-
+	markcells.clear();
 	if (single)
 	{
 		colNames.Add(thread->DataSet()->ColName(0));
@@ -235,11 +238,13 @@ void ctlSQLResult::DisplayData(bool single)
 		long col, nCols = thread->DataSet()->NumCols();
 
 		AutoSizeColumns(false);
-
+		std::vector<int> checkcols;
+		wxString typen;
 		for (col = 0 ; col < nCols ; col++)
 		{
 			colNames.Add(thread->DataSet()->ColName(col));
-			colTypes.Add(thread->DataSet()->ColFullType(col));
+			typen = thread->DataSet()->ColFullType(col);
+			colTypes.Add(typen);
 			colTypClasses.Add(thread->DataSet()->ColTypClass(col));
 			if (thread->DataSet()->ColTypClass(col) == PGTYPCLASS_NUMERIC)
 			{
@@ -250,6 +255,30 @@ void ctlSQLResult::DisplayData(bool single)
 				attr->SetAlignment(wxALIGN_RIGHT, wxALIGN_TOP);
 				SetColAttr(col, attr);
 			}
+			if (thread->DataSet()->ColTypClass(col) == PGTYPCLASS_STRING && typen!="bytea") checkcols.push_back(col);
+		}
+		opt=Spoof::ReadOptionsConfig("ctlSQLGrid",coloropt);
+		if (thread->DataSet()->NumRows()>0 && opt>0) {
+			wxStopWatch sw;
+			sw.Start();
+			pgSet *rows = thread->DataSet();
+			rows->MoveFirst();
+			int row=0;
+			while (!rows->Eof()) {
+				for (auto c: checkcols) {
+					wxString v=rows->GetVal(c);
+					int markvalue=0;
+					wxString rez=Spoof::checktoHtml(v,true,opt,markvalue);
+					if (markvalue>0) {
+						size_t ncell=(size_t)nCols*row+c;
+						markcells[ncell]=markvalue;
+					}
+				}
+				rows->MoveNext();
+				row++;
+			}
+			long elapsed_ms = sw.Time(); // время в миллисекундах
+			wxLogNotice("Execute time UNICODE stats: %ld ms", elapsed_ms);
 		}
 	}
 	Thaw();
@@ -368,7 +397,7 @@ wxString ctlSQLResult::GenerateTemplate(wxString &templ,int action)
     bool isvar=false;
     wxString col;
 	int startvarpos=0;
-    while (pos<len) 
+    while (pos<len)
 	{
         c=templ[pos++];
 		if (c=='\\' && pos<len) {
@@ -422,7 +451,7 @@ wxString ctlSQLResult::GenerateTemplate(wxString &templ,int action)
 				e.column=idx;
                 tmplvector.push_back(e);
                 e.flags={0};
-            } else 
+            } else
                 col.Append(c);
             continue;
         }
@@ -437,7 +466,7 @@ wxString ctlSQLResult::GenerateTemplate(wxString &templ,int action)
             e.flags.colvalue=true;
         }
     }
-	if (isvar )  
+	if (isvar )
 		{
 			wxString msg=wxString::Format(_("The column name  '%s' is not closed."),col);
 			if (action == 0) wxMessageBox(msg);
@@ -483,9 +512,9 @@ wxString ctlSQLResult::GenerateTemplate(wxString &templ,int action)
 				else if (qt == 2)
 					/* Quote everything */
 					needQuote = true;
-				if (e.flags.no_quote) needQuote = false; 
+				if (e.flags.no_quote) needQuote = false;
 				if (needQuote) text.Replace(qtsimbol, qtsimbol2);
-				if (isnull) strrow.Append("null"); 
+				if (isnull) strrow.Append("null");
 					else
 						{
 							 if (needQuote)
@@ -582,7 +611,7 @@ wxString ctlSQLResult::CheckSelColumnDate()
 						}
 						if (dtType>=0) {
 							parseDT = false;
-							if (dtType == 0 && dt.ParseISOCombined(text, ' ')) parseDT = true; 
+							if (dtType == 0 && dt.ParseISOCombined(text, ' ')) parseDT = true;
 							if (dtType == 1 && dt.ParseDateTime(text)) parseDT = true;
 							if (parseDT) {
 								if (k == 0) { dt_prev = dt; k++; continue; }
@@ -607,16 +636,16 @@ wxString ctlSQLResult::CheckSelColumnDate()
 							else if (tmp.GetSeconds() > 0) ss = tmp.Format("delta Sec:%S");
 							else ss = tmp.Format("delta MSec:%l");
 
-					
+
 				}
 			}
-			
+
 			if (dtType==-1) ss= wxString::Format("No timestamp(date) column type",err);
 			else {
 				ss = wxString::Format("Unsequence rows: %d,bad format rows: %d,%s", err, noformat,ss);
 
 			}
-			
+
 	}
 	return ss;
 }
@@ -637,7 +666,7 @@ wxDateTime parseDT(int &fmttype,const wxString dtStr) {
 			fmttype = -1;
 			return parseDT(fmttype,dtStr);
 		}
-		
+
 	}
 	else if (fmttype == 1) {
 		if (dt.ParseDateTime(dtStr)) return dt;
@@ -741,7 +770,7 @@ wxString ctlSQLResult::AutoColsPlot(int flags,frmQuery* parent) {
 //				}
 			}
 	}
-	else { 
+	else {
 		return "not select cells or columns";
 	}
 	std::vector<wxString> lbar;
@@ -827,7 +856,7 @@ wxString ctlSQLResult::AutoColsPlot(int flags,frmQuery* parent) {
 		int cl = cols[col];
 		if (colTypClasses.Item(cl) == PGTYPCLASS_NUMERIC) {
 			if (legC == -1) {
-				
+
 			}
 			colsY.Add(cl);
 			leg.Add(ctlSQLGrid::GetColumnName(cl));
@@ -842,9 +871,9 @@ wxString ctlSQLResult::AutoColsPlot(int flags,frmQuery* parent) {
 	frmPlot* frame = new frmPlot(parent,"Plot");
 	frame->ClearAndSetAxis(xA, typeAxisX, yA);
 	// Rows read
-	
+
 	wxString lg,currLg;
-	
+
 	if (legC !=-1) {
 		// 3 cols
 		std::vector<double> x,y;
@@ -973,7 +1002,7 @@ wxString ctlSQLResult::SummaryColumn()
 				wxString text = GetCellValue(i, cols[col]);
 				if (GetRowSize(i)>0) sum=sum+wxAtof(text);
 				}
-		
+
 		}
 
 		//copied = numRows;
@@ -1106,7 +1135,7 @@ void ctlSQLResult::OnKeyChar(wxKeyEvent& event) {
 				m_win_s->SetValue(this->searchStr);
 				Refresh();
 			}
-			
+
 		}
 	}
 	event.Skip();
@@ -1131,38 +1160,63 @@ void ctlSQLResult::ClearFilter()
 				if (GetRowSize(i)>0) continue;
 				//SetRowSize(i,sizerow);
 				ShowRow(i);
-		
+
 		}
 	SetGridLineColour(cg);
 	Thaw();
 }
+int ctlSQLResult::GetDataRow(int row)
+{
+	sqlResultTable *t=(sqlResultTable *)GetTable();
+	if (t && t->use_map && t->maplines && row>=0 && row<t->GetNumberRows()) return t->maplines[row];
+	return row;
+}
+
 wxString ctlSQLResult::SetFilter(int row,int col,bool reverse)
 {
 	wxString result=wxEmptyString;
 	sqlResultTable *t=(sqlResultTable *)GetTable();
+	wxString fltval;
+	int all=0,show=0,hide=0;
 	if (!(thread && thread->DataValid())) {result.Printf(wxT("Error thread not valid"));return result; }
-	//wxString fltval=GetCellValue(row,col);
-	wxString fltval=t->GetValueFast(row,col);
+	if (row==-1) {
+	} else {
+		fltval=t->GetValueFast(row,col);
+	}
 	wxString text;
-	
 	bool eq;
 	size_t numRows = GetNumberRows();
-	int all=0,show=0,hide=0;
 	if (!IsFrozen()) Freeze();
-		for (size_t i = 0 ; i <  numRows; i++)
-		{
-			//str.Append(GetExportLine(i, cols));
-			//SetRowSize(i,sizerow);
+		if (row==-1) {
+			// mark filter: keep only visible rows with at least one marked cell
+			std::unordered_set<size_t> markrows;
+			size_t ncols = GetNumberCols();
+			for (const auto& cell : markcells) markrows.insert(cell.first / ncols);
+			for (size_t i = 0 ; i < numRows; i++)
+			{
 				if (GetRowSize(i)==0) continue;
-				
-				eq=(fltval==t->GetValueFast(i,col));
-				if (reverse) eq=!eq;
-				if (!eq) { 
+				if (markrows.count(GetDataRow(i))==0) {
 					HideRow(i);
 					hide++;
 				} else show++;
 				all++;
-		
+			}
+		} else {
+			// select value filter
+			for (size_t i = 0 ; i <  numRows; i++)
+			{
+				//str.Append(GetExportLine(i, cols));
+				//SetRowSize(i,sizerow);
+					if (GetRowSize(i)==0) continue;
+					eq=(fltval==t->GetValueFast(i,col));
+					if (reverse) eq=!eq;
+					if (!eq) {
+						HideRow(i);
+						hide++;
+					} else show++;
+					all++;
+
+			}
 		}
 	Thaw();
 	SetGridLineColour(wxColor(0,0,255));
@@ -1226,7 +1280,7 @@ int sqlResultTable::sortColumns()
 								 int row;
 								 int minval=0;
 								 cols[k] = new int[GetNumberRows()];
-								   for (int i = 0; it != mp.end(); it++, i++) {  
+								   for (int i = 0; it != mp.end(); it++, i++) {
 									   row=it->second; // row
 									   if (i>0) if (prev!=it->first) minval++;
 									   cols[k][row]=minval;
@@ -1235,13 +1289,13 @@ int sqlResultTable::sortColumns()
 						}
 				 } else  break;
 			 }
-    
+
 	class sorter {
 		 int **cols;
 		 sqlResultTable *m;
 	public:
 		 sorter(int *_cols[], sqlResultTable *my_obj) { cols=_cols;m=my_obj;}
-		 bool operator() (int i,int j) { 
+		 bool operator() (int i,int j) {
 			 bool rez=true;
 			 int a;
 			 int b;
@@ -1285,8 +1339,8 @@ int sqlResultTable::setSortColumn(int col)
 		  else if (colorder[col]==-1) colorder[col]=0; // no sort
 	  int pos=-1,poszero=-1;
 	  for (int i=0;i<MAX_COL_SORT;i++)  if (colsortnumber[i]==col) {pos=i; break;}
-	                                    else if (colsortnumber[i]==-1) { poszero=i; break;}  
-      if (pos==-1 && poszero==-1) { colorder[col]=0; return 0;} // limit sort columns 
+	                                    else if (colsortnumber[i]==-1) { poszero=i; break;}
+      if (pos==-1 && poszero==-1) { colorder[col]=0; return 0;} // limit sort columns
 	  if (pos==-1 && poszero!=-1) colsortnumber[poszero]=col;  // add sort column
 	  if (colorder[col]==0 && pos!=-1) {
 		  // shift array (remove sort for column)

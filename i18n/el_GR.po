@@ -23417,3 +23417,37 @@ msgstr "Τμήμα URL συνομιλίας"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Μήνυμα συστήματος"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Στρατηγική αποθήκευσης κωδικών"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Στρατηγική αποθήκευσης κωδικών:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Η στρατηγική αποθήκευσης κωδικών άλλαξε από\n\"%s\" σε \"%s\".\n Θέλετε να αντιγράψετε τους κωδικούς από το .pgpass στον ασφαλή χώρο αποθήκευσης;"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Μόνο .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + ασφαλής αποθήκευση"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Μόνο ασφαλής αποθήκευση"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Αποθηκεύτηκαν: %d, παραλείφθηκαν: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Δεν βρέθηκαν επισημασμένα κελιά."

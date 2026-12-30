@@ -103,6 +103,8 @@ extern sysSettings *settings;
 wxString BoolToStr(bool value);         // english; used for config values
 wxString DateToAnsiStr(const wxDateTime &datetime);
 wxString escapeHtml(wxString text, bool pre);
+// .pgpass stores ":" and "\" in fields as "\:" and "\\"
+wxString unescapePgPass(const wxString &text);
 
 bool StrToBool(const wxString &value);  // english
 long StrToLong(const wxString &value);

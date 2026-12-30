@@ -23543,3 +23543,37 @@ msgstr "Del URL-ja klepeta"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Sistemski poziv"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Strategija shranjevanja gesel"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Strategija shranjevanja gesel:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Strategija shranjevanja gesel je bila spremenjena iz\n\"%s\" v \"%s\".\n Ali želite kopirati gesla iz .pgpass v varno shrambo?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Samo .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + varna shramba"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Samo varna shramba"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Shranjeno: %d, preskočeno: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Ni najdenih označenih celic."

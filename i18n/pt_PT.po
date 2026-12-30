@@ -26116,3 +26116,37 @@ msgstr "Parte do URL do chat"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Prompt do sistema"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Estratégia de armazenamento de palavras-chave"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Estratégia de armazenamento de palavras-chave:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "A estratégia de armazenamento de palavras-chave foi alterada de\n\"%s\" para \"%s\".\n Deseja copiar as palavras-chave de .pgpass para o armazenamento secreto?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Apenas .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + armazenamento secreto"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Apenas armazenamento secreto"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Guardadas: %d, ignoradas: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Não foram encontradas células marcadas."

@@ -16651,3 +16651,37 @@ msgstr "Slóðarhluti spjalls"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Kerfisbeiðni"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Geymsluaðferð lykilorða"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Geymsluaðferð lykilorða:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Geymsluaðferð lykilorða hefur verið breytt úr\n\"%s\" í \"%s\".\n Viltu afrita lykilorð úr .pgpass í leynigeymsluna?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Aðeins .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + leynigeymsla"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Aðeins leynigeymsla"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Vistað: %d, sleppt: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Engir merktir reitir fundust."

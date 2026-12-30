@@ -24157,3 +24157,37 @@ msgstr "Bahagi ng URL ng chat"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "System prompt"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Paraan ng pag-iimbak ng password"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Paraan ng pag-iimbak ng password:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Ang paraan ng pag-iimbak ng password ay binago mula\n\"%s\" patungong \"%s\".\n Gusto mo bang kopyahin ang mga password mula .pgpass papunta sa lihim na imbakan?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr ".pgpass lamang"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + lihim na imbakan"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Lihim na imbakan lamang"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Na-save: %d, nilaktawan: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Walang nakitang minarkahang cell."

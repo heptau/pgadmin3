@@ -52,20 +52,31 @@ void ctlTreeJSON::OnChar(wxKeyEvent& event) {
 		int y=50;
 		this->ClientToScreen(&x,&y);
 		wxPoint screenPos(x,y);
-		wxString helpstr=R"(<html>
-<head>
-  <meta charset="utf-8">
-</head>
-<body>
+		wxString helpstr=R"(
   <p><b>Ctrl-F</b> - find and colorize nodes</p>
   <p><b>F3</b> - next find node</p>
   <p><b>Shift-F3</b> - previos find node</p>
   <p><b>Insert</b> - copy select node</p>
   <p><b>Delete</b> - delete select node</p>
   <p><b>Ctrl-Z</b> - Return source context node.</p>
-</body>
-</html>)";
-		showHelpHtml((wxWindow *)winMain,helpstr,screenPos, wxSize(450,300));
+  <p><b>Ctrl-F1</b> - HTML help for the selected node, if HTML help exists(docs/RU_ru catalog). ctlSQLGrid nodes are supported.</p>
+)";
+		wxString label=GetItemText(id);
+		wxPathList stdPaths;
+		stdPaths.Add(docPath + sepPath + settings->GetCanonicalLanguageName());
+		stdPaths.Add(docPath + sepPath + wxT("en_US"));
+		stdPaths.Add(docPath);
+		wxString f;
+		if (label.Find("ctlSQLGrid")>=0) {
+			wxString filename="ctlSQLGrid.html";
+			wxString fp=stdPaths.FindValidPath(filename);
+			if (!fp.IsEmpty())
+				f=fp;
+		}
+		if (f.IsEmpty())
+				showHelpHtml((wxWindow *)winMain,helpstr,screenPos, wxSize(450,300));
+			else
+				wxLaunchDefaultBrowser(wxFileName::FileNameToURL(wxFileName(f))); // the path may contain spaces
 		return;
 	}
 	if (event.GetKeyCode() == WXK_CONTROL_F) {
@@ -505,6 +516,7 @@ void ctlTreeJSON::CopyNode(const wxTreeItemId& idSource) {
 	}
 	else if (pv.IsObject()) {
 		wxString label = GetItemText(idSource);
+		wxString labelo=label;
 		wxString suf = label.Right(2);
 		label = label.Mid(0, label.length() - 2);
 		int vsize = v.Size();
@@ -540,6 +552,32 @@ void ctlTreeJSON::CopyNode(const wxTreeItemId& idSource) {
 				conf[nid] = n;
 				m_change = true;
 */
+				wxString keyname,val,newkeyname;
+				if (labelo.Find(':')!=wxNOT_FOUND) {
+							keyname=labelo.BeforeFirst(':');
+							val=labelo.AfterFirst(':');
+							if (keyname=="colorMarker") {
+								for (wxChar c='1';c<='9';c++)
+								{
+									if (!pv.HasMember(keyname+wxString(c))) {
+										newkeyname=keyname+wxString(c);
+										break;
+									}
+								}
+							}
+							if (!newkeyname.IsEmpty()) {
+								newkeyname+=':'+val;
+								n=newkeyname;
+								nid = addtree(pid, newkeyname, &n);
+								conf[nid] = n;
+								RefreshImageList();
+								m_change = true;
+								return;
+
+							}
+				}
+
+
 			return;
 		}
 		// copy only Object or Array

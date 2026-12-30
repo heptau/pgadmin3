@@ -21425,3 +21425,37 @@ msgstr "Part de l'URL del xat"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Prompt del sistema"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Estratègia d'emmagatzematge de contrasenyes"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Estratègia d'emmagatzematge de contrasenyes:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "L'estratègia d'emmagatzematge de contrasenyes ha canviat de\n\"%s\" a \"%s\".\n Voleu copiar les contrasenyes de .pgpass a l'emmagatzematge secret?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Només .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + emmagatzematge secret"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Només emmagatzematge secret"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Desades: %d, omeses: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "No s'han trobat cel·les marcades."

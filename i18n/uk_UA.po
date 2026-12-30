@@ -16651,3 +16651,37 @@ msgstr "Частина URL чату"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Системний промпт"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Стратегія зберігання паролів"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Стратегія зберігання паролів:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Стратегію зберігання паролів змінено з\n\"%s\" на \"%s\".\n Скопіювати паролі з .pgpass до захищеного сховища?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Лише .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + захищене сховище"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Лише захищене сховище"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Збережено: %d, пропущено: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Позначених комірок не знайдено."

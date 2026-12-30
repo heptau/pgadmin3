@@ -22276,3 +22276,37 @@ msgstr "Pokalbio URL dalis"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Sistemos užklausa"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Slaptažodžių saugojimo strategija"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Slaptažodžių saugojimo strategija:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Slaptažodžių saugojimo strategija pakeista iš\n\"%s\" į \"%s\".\n Ar norite nukopijuoti slaptažodžius iš .pgpass į slaptą saugyklą?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Tik .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + slapta saugykla"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Tik slapta saugykla"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Išsaugota: %d, praleista: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Pažymėtų langelių nerasta."

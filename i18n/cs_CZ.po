@@ -27273,3 +27273,37 @@ msgstr "Adresa chatu (část URL)"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Systémový prompt"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Způsob ukládání hesel"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Způsob ukládání hesel:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Způsob ukládání hesel byl změněn z\n\"%s\" na \"%s\".\n Chcete zkopírovat hesla ze souboru .pgpass do zabezpečeného úložiště?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Pouze .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + zabezpečené úložiště"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Pouze zabezpečené úložiště"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Uloženo: %d, přeskočeno: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Nebyly nalezeny žádné označené buňky."

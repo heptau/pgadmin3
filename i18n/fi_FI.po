@@ -22779,3 +22779,37 @@ msgstr "Chatin URL-osa"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Järjestelmäkehote"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Salasanojen tallennustapa"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Salasanojen tallennustapa:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Salasanojen tallennustapa on vaihdettu:\n\"%s\" -> \"%s\".\n Haluatko kopioida salasanat .pgpass-tiedostosta suojattuun säilöön?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Vain .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + suojattu säilö"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Vain suojattu säilö"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Tallennettu: %d, ohitettu: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Merkittyjä soluja ei löytynyt."

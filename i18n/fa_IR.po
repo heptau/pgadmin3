@@ -27806,3 +27806,37 @@ msgstr "بخش نشانی چت"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "پرامپت سیستم"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "راهبرد ذخیره‌سازی گذرواژه"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "راهبرد ذخیره‌سازی گذرواژه:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "راهبرد ذخیره‌سازی گذرواژه تغییر کرد از\n\"%s\" به \"%s\".\n آیا می‌خواهید گذرواژه‌ها از .pgpass به مخزن امن رونوشت شوند؟"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "فقط .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + مخزن امن"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "فقط مخزن امن"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "ذخیره‌شده: %d، ردشده: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "هیچ خانه علامت‌داری یافت نشد."

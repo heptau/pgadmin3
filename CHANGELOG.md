@@ -5,6 +5,30 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Options > Browser: "The password storage strategy" (merged from upstream): `.pgpass` only,
+  `.pgpass` + the system secret storage (Keychain on macOS), or secret storage only, with an
+  optional copy of the existing `.pgpass` passwords.
+- Query results: text cells with invisible/control characters, non-breaking spaces or
+  look-alike (homoglyph) letters get a coloured corner marker; Ctrl + double-click shows only
+  rows with marked cells. The preview window highlights those characters. Configured by
+  `checkConfig`/`colorMarker` in the `ctlSQLGrid` and `PreviewOptions` JSON nodes (a leading
+  `-` in `checkConfig` turns the checks off). (merged from upstream)
+- Preview window shows numbers in exponential notation in plain form too.
+- Toolbar icons can be overridden by PNG as well as SVG files, now also in "Edit data".
+- F1 on the `ctlSQLGrid` node in Options opens an HTML help page (Russian only so far).
+
+### Changed
+- An empty `colorWithNewLine` turns off the background of cells with line breaks.
+
+### Fixed
+- Subscriptions could not be listed on PostgreSQL 10-14 (upstream issue #62).
+- Fixes on top of the merged upstream code: markers and the marker filter follow the sort
+  order; a cell such as `1e999999999` no longer allocates gigabytes in the preview; no
+  doubled line breaks in the autovacuum preview; the help page opens from a path with spaces.
+- Passwords containing `:` or `\` were copied from `.pgpass` to the secret storage still
+  escaped, so the login with them failed.
+
 ## [2026.12.08]
 
 ### Security

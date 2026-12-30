@@ -16651,3 +16651,37 @@ msgstr "ચેટ URL ભાગ"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "સિસ્ટમ પ્રોમ્પ્ટ"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "પાસવર્ડ સંગ્રહ વ્યૂહરચના"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "પાસવર્ડ સંગ્રહ વ્યૂહરચના:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "પાસવર્ડ સંગ્રહ વ્યૂહરચના બદલાઈ છે:\n\"%s\" થી \"%s\".\n શું તમે .pgpass માંથી પાસવર્ડ ગુપ્ત સંગ્રહમાં નકલ કરવા માંગો છો?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "ફક્ત .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + ગુપ્ત સંગ્રહ"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "ફક્ત ગુપ્ત સંગ્રહ"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "સાચવ્યા: %d, છોડ્યા: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "કોઈ ચિહ્નિત કોષ મળ્યા નથી."

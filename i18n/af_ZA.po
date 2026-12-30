@@ -30687,3 +30687,37 @@ msgstr "Klets-URL-deel"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Stelselprompt"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Wagwoordbergingstrategie"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Wagwoordbergingstrategie:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Die wagwoordbergingstrategie is verander van\n\"%s\" na \"%s\".\n Wil u wagwoorde van .pgpass na die geheime berging kopieer?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Slegs .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + geheime berging"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Slegs geheime berging"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Gestoor: %d, oorgeslaan: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Geen gemerkte selle gevind nie."

@@ -29827,3 +29827,37 @@ msgstr "聊天 URL 路徑"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "系統提示詞"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "密碼儲存策略"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "密碼儲存策略:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "密碼儲存策略已變更:\n從 \"%s\" 改為 \"%s\"。\n 是否要將 .pgpass 中的密碼複製到安全儲存區?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "僅 .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + 安全儲存區"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "僅安全儲存區"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "已儲存 %d,已略過 %d。"
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "找不到已標記的儲存格。"

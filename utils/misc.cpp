@@ -89,6 +89,17 @@ wxString BoolToStr(bool value)
 	return value ? wxT("true") : wxT("false");
 }
 
+wxString unescapePgPass(const wxString &text)
+{
+	wxString result;
+	for (size_t i = 0; i < text.Length(); i++)
+	{
+		if (text[i] == '\\' && i + 1 < text.Length()) i++;
+		result += text[i];
+	}
+	return result;
+}
+
 wxString escapeHtml(wxString text, bool pre) {
 	text.Replace("&", "&amp;");
 	text.Replace("<", "&lt;");

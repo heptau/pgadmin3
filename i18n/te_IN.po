@@ -16743,3 +16743,37 @@ msgstr "చాట్ URL భాగం"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "సిస్టమ్ ప్రాంప్ట్"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "పాస్‌వర్డ్ నిల్వ వ్యూహం"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "పాస్‌వర్డ్ నిల్వ వ్యూహం:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "పాస్‌వర్డ్ నిల్వ వ్యూహం మార్చబడింది:\n\"%s\" నుండి \"%s\".\n .pgpass నుండి పాస్‌వర్డ్‌లను రహస్య నిల్వకు కాపీ చేయాలనుకుంటున్నారా?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr ".pgpass మాత్రమే"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + రహస్య నిల్వ"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "రహస్య నిల్వ మాత్రమే"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "సేవ్ చేసినవి: %d, వదిలేసినవి: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "గుర్తించిన సెల్‌లు కనుగొనబడలేదు."

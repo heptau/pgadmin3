@@ -3,6 +3,97 @@
 #include "utils/json/jsonval.h"
 #include "utils/csvfiles.h"
 #include "log/Storage.h"
+#include "utils/strcheck.h"
+
+// Преобразует число из экспоненциальной записи ("1.234E-5") в обычную ("0.0001234").
+// Если строка не содержит экспоненту или разобрать её не удалось,
+// возвращается исходная строка без изменений.
+wxString ExponentialToPlain(const wxString& input)
+{
+    wxString original=input;
+    wxString s = input;
+    s.Trim(false).Trim(true);
+    if (s.empty())
+        return original;
+
+    const int ePos = s.Lower().Find('e');
+    if (ePos == wxNOT_FOUND)
+        return original;                        // экспоненты нет — оставляем как есть
+
+    wxString mantissa = s.Left(ePos);    // часть до 'e'
+    wxString expStr   = s.Mid(ePos + 1); // часть после 'e'
+    expStr.Trim(false).Trim(true);
+
+    // Знак мантиссы
+    bool negative = false;
+    if (!mantissa.empty() && (mantissa[0] == '+' || mantissa[0] == '-'))
+    {
+        negative = (mantissa[0] == '-');
+        mantissa.Remove(0, 1);
+    }
+
+    // Целая и дробная части
+    const int dotPos = mantissa.Find('.');
+    wxString digits, frac;
+    if (dotPos == wxNOT_FOUND)
+        digits = mantissa;
+    else
+    {
+        digits = mantissa.Left(dotPos);
+        frac   = mantissa.Mid(dotPos + 1);
+    }
+    if (digits.empty() && frac.empty())
+        return original;                 // "e5" is a word, not a number
+    if (digits.empty())
+        digits = "0";                    // поддержка записи вида ".5E2"
+
+    // Проверяем, что это действительно цифры
+    for (size_t i = 0; i < digits.length(); ++i)
+        if (!wxIsdigit(digits[i])) return original;
+    for (size_t i = 0; i < frac.length(); ++i)
+        if (!wxIsdigit(frac[i]))  return original;
+
+    // Экспонента
+    long expVal = 0;
+    if (!expStr.ToLong(&expVal))
+        return original;
+    // double precision range; a larger exponent would only allocate a huge string of zeros
+    if (expVal > 400 || expVal < -400)
+        return original;
+
+    // Все цифры подряд и позиция десятичного разделителя с учётом экспоненты
+    const wxString all  = digits + frac;
+    const long pointPos = (long)digits.length() + expVal;
+
+    wxString result;
+    if (pointPos <= 0)
+        result = "0." + wxString('0', (size_t)(-pointPos)) + all;
+    else if ((size_t)pointPos >= all.length())
+        result = all + wxString('0', (size_t)pointPos - all.length());
+    else
+        result = all.Left(pointPos) + "." + all.Mid(pointPos);
+
+    // Нормализация: ведущие нули целой части, хвостовые нули дробной
+    const int rDot = result.Find('.');
+    wxString intPart  = (rDot == wxNOT_FOUND) ? result : result.Left(rDot);
+    wxString fracPart = (rDot == wxNOT_FOUND) ? wxString() : result.Mid(rDot + 1);
+
+    size_t i = 0;
+    while (i < intPart.length() && intPart[i] == '0') ++i;
+    if (i == intPart.length())
+        intPart = "0";
+    else if (i > 0)
+        intPart.Remove(0, i);
+
+    while (!fracPart.empty() && fracPart.Last() == '0')
+        fracPart.RemoveLast();
+
+    result = fracPart.empty() ? intPart : intPart + "." + fracPart;
+    if (negative && result != "0")
+        result.Prepend('-');
+
+    return result;
+}
 
 void PreviewHtml::InitColor() {
     wxJSONValue def(wxJSONType::wxJSONTYPE_OBJECT);
@@ -18,9 +109,6 @@ void PreviewHtml::InitColor() {
         fgcolor = opt["fgcolor"].AsString();
         numcolor = opt["numcolor"].AsString();
         quotecolor = opt["quotecolor"].AsString();
-        //fname = opt["fontname"].AsString();
-        //fsize=opt["fontsize"].AsInt();
-
     }
     else {
         wxColour frColor = settings->GetSQLBoxColourForeground();
@@ -61,7 +149,7 @@ wxString PreviewHtml::Preview(const wxString& txt, fmtpreview type) {
     if (txt.StartsWith("automatic vacuum")&& fmt == fmtpreview::AUTO) fmt = fmtpreview::AUTOVACCUM;
     if (txt.StartsWith("automatic analyze") && fmt == fmtpreview::AUTO) fmt = fmtpreview::AUTOVACCUM;
 
-// 
+//
 
     if (fmt == fmtpreview::AUTOVACCUM) {
         fieldSep = ",";
@@ -76,16 +164,18 @@ wxString PreviewHtml::Preview(const wxString& txt, fmtpreview type) {
             fmt = fmtpreview::SIMPLE_TEXT;
         }
     }
-    // prepare csv 
+    // prepare csv
     std::vector<wxString> strlist;
     wxString tmpstr = txt;
+    std::unordered_map<uint32_t,wxString> coloropt;
+    opt=Spoof::ReadOptionsConfig(wxString("PreviewOptions"),coloropt);
     if (iscsv) {
         CSVTokenizer tk(txt);
         tmpstr = "";
         int nfield = 0;
         while (tk.HasMoreTokens()) {
             wxString field = tk.GetNextToken();
-            
+
             if (!field.IsEmpty()) {
                 if (!tmpstr.IsEmpty()) tmpstr += '\n'; // All not empty field as list rows
                 tmpstr += field;
@@ -99,7 +189,7 @@ wxString PreviewHtml::Preview(const wxString& txt, fmtpreview type) {
             strlist[15] = Storage::get_field(l, MyConst::colField::logHint); // bind value
             strlist[13] = Storage::get_field(l, MyConst::colField::logMessage); // bind value
         }
-    
+
     }
     if (strlist.size() == 0) strlist.push_back(tmpstr);
     wxString html;
@@ -214,20 +304,59 @@ wxString PreviewHtml::Preview(const wxString& txt, fmtpreview type) {
         saveTokenIfNotEmpty(currWord, PREVIEW_WORD);
         saveTokenIfNotEmpty(currDigits, PREVIEW_DIGITS);
         saveTokenIfNotEmpty(currSep, PREVIEW_SEP);
-        if (fmt == fmtpreview::AUTO && txt.Len()<256) {
-            if (txt.IsNumber()) {
-                wxLongLong l = StrToLongLong(txt);
-                wxString newtxt;
-                if ((l>999 || l<-999)) {
-                    newtxt="<hr>";
+        bool isfirst = true;
+        if (fmt == fmtpreview::AUTO && txt.Len() < 256) {
+            wxString normalnum = ExponentialToPlain(txt);
+            wxString newtxt;
+            if (normalnum.IsNumber()) {
+                wxLongLong l = StrToLongLong(normalnum);
+                if ((l > 999 || l < -999)) {
+                    newtxt = "<hr>";
                     saveTokenIfNotEmpty(newtxt, PREVIEW_RAWHTML);
-                    newtxt=NumToStrHuman(l);
+                    newtxt = NumToStrHuman(l);
                     saveTokenIfNotEmpty(newtxt, PREVIEW_WORD);
+                    isfirst = false;
                 }
-
+            }
+            if (normalnum != txt) {
+                newtxt = "<br>";
+                if (isfirst) {
+                    newtxt = "<hr>";
+                    saveTokenIfNotEmpty(newtxt, PREVIEW_RAWHTML);
+                }
+                else
+                    saveTokenIfNotEmpty(newtxt, PREVIEW_RAWHTML);
+                saveTokenIfNotEmpty(normalnum, PREVIEW_WORD);
             }
         }
-
+        if (opt & Spoof::OPT_ALL_STAT_ENABLE && !iscsv) {
+            Spoof::Result r = Spoof::Scan(txt);
+            if (r.mixedEol || r.invisible || r.layoutWords.size()>0 || r.nbsp
+                || r.lsPsep||r.crlf||r.lf||r.tabs||r.confusable) {
+                wxString fmt;
+                if (isfirst) {
+                        fmt = "<hr>";
+                        saveTokenIfNotEmpty(fmt, PREVIEW_RAWHTML);
+                    }
+                    auto flush = [&](wxString f,size_t value)
+                        {
+                            if (value!=0) {
+                                fmt=wxString::Format(f,value);
+                                saveTokenIfNotEmpty(fmt, PREVIEW_WORD|PREVIEW_ENDROW);
+                            }
+                        };
+                flush("invisible chars: %zu",r.invisible);
+                flush("nbsp: %zu",r.nbsp);
+                flush("lsPsep: %zu",r.lsPsep);
+                flush("crlf: %zu",r.crlf);
+                flush("lf: %zu",r.lf);
+                size_t p=r.layoutWords.size();
+                flush("layoutWords: %zu",p);
+                flush("tabs: %zu",r.tabs);
+                flush("confusable: %zu",r.confusable);
+                //flush("other: %zu",r.other);
+            }
+        }
         // Additonal styled
         wxString findstr = "";
         int p = 0;
@@ -246,32 +375,83 @@ wxString PreviewHtml::Preview(const wxString& txt, fmtpreview type) {
                         }
                     }
                 }
-                fp++; // next field 
+                fp++; // next field
                 p = fp;
             }
             else break;
         }
 
         if (strlist.size() > 1) {
-            // csv log 
+            // csv log
             wxString tit="field"+wxString::Format("%ld",nf+1);
             if (strlist.size() == 26) tit = titles_log[nf];
             tit = "<tr><td valign=\"top\"><b>" + tit + "</b></td>";
             html+=tit+"<td>" + generateHtml() + "</td></tr>";
 
-        } else 
+        } else
             html+= generateHtml(); // tokens -> html
     }
     if (strlist.size() > 1) html = wxString::Format("<table BGCOLOR=\"%s\" CELLPADDING=\"1\">%s</table>",bgcolor,html);
     //wxString ttt = wxString::Format("<html><body BGCOLOR=\"%s\" TEXT=\"%s\">%s</body></html>", bgcolor, fgcolor, html);
-	wxFont fntSQLBox = settings->GetSQLFont();
-	wxString fontName = fntSQLBox.GetFaceName();
-#ifdef __WXGTK__	
-	if (fontName.Find("Consolas")==-1) {
-		fontName="Consolas,"+fontName;
-	}
+    wxFont fntSQLBox = settings->GetSQLFont();
+    wxString fontName = fntSQLBox.GetFaceName();
+#ifdef __WXGTK__
+    if (fontName.Find("Consolas")==-1) {
+        fontName="Consolas,"+fontName;
+    }
 #endif
     if (strlist.size() > 1) html = wxString::Format("<table BGCOLOR=\"%s\" CELLPADDING=\"1\" style=\"font-family: %s;\">%s</table>",bgcolor,fontName,html);
     wxString ttt = html;
     return ttt;
+}
+bool PreviewHtml::saveTokenIfNotEmpty(wxString& savestr, int flag) {
+        if (savestr.Length() > 0) {
+            wxString tmp = savestr;
+            if (CHKFLAG2(flag, PREVIEW_RAWHTML)) {
+                // nothing
+            } else {
+                int err=0;
+                tmp=Spoof::checktoHtml(tmp,false,opt,err);
+            }
+            if (CHKFLAG2(flag, PREVIEW_ENDROW) && !tmp.EndsWith("<br>")) tmp += "<br>"; // checktoHtml already converts '\n'
+            if (CHKFLAG2(flag, PREVIEW_DIGITS)) {
+                int l = savestr.Length();
+                if (l > 4 && !savestr.Contains('.')) {
+                    int dl = 3;
+                    wxString fmt;
+                    std::vector<wxString> dd;
+                    bool smalll = true;
+                    while (l > 0) {
+                        l = l - dl;
+                        if (l < 0) {
+                            dl = dl + l;
+                            l = 0;
+                        }
+                        wxString d3 = savestr.Mid(l, dl);
+                        if (smalll)
+                            dd.push_back("<font size=+1>" + d3 + "</font>");
+                        else 
+                            dd.push_back(d3);
+                        smalll = !smalll;
+                    }
+                    for (auto i = dd.rbegin(); i != dd.rend(); i++)
+                     {
+                        fmt += *i;
+                    }
+                    tmp = fmt;
+               }
+                wxString t = wxString::Format("<font color=\"%s\">%s</font>", numcolor, tmp);
+                tmp = t;
+
+            }
+            if (CHKFLAG2(flag, PREVIEW_QUOTE)) {
+                wxString t = wxString::Format("<font color=\"%s\">%s</font>",quotecolor,tmp);
+                tmp = t;
+            }
+            tokens.push_back({savestr,tmp,flag});
+            savestr = "";
+            return true;
+        }
+        return false;
+
 }

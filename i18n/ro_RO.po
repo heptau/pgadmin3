@@ -27337,3 +27337,37 @@ msgstr "Partea URL a chatului"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Prompt de sistem"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Strategia de stocare a parolelor"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Strategia de stocare a parolelor:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "Strategia de stocare a parolelor a fost schimbată din\n\"%s\" în \"%s\".\n Doriți să copiați parolele din .pgpass în depozitul secret?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Doar .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + depozit secret"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Doar depozit secret"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Salvate: %d, omise: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Nu s-au găsit celule marcate."

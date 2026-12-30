@@ -32898,3 +32898,37 @@ msgstr "جزء عنوان URL للدردشة"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "موجه النظام"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "استراتيجية تخزين كلمات السر"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "استراتيجية تخزين كلمات السر:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "تم تغيير استراتيجية تخزين كلمات السر من\n\"%s\" إلى \"%s\".\n هل تريد نسخ كلمات السر من .pgpass إلى التخزين السري؟"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr ".pgpass فقط"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + التخزين السري"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "التخزين السري فقط"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "تم حفظ %d، وتم تخطي %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "لم يتم العثور على خلايا مميزة."

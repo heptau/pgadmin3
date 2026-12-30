@@ -24376,3 +24376,37 @@ msgstr "Csevegés URL-része"
 #: ctl/ctlChat.cpp
 msgid "System prompt"
 msgstr "Rendszerprompt"
+
+#: frm/frmOptions.cpp
+msgid "The password storage strategy"
+msgstr "Jelszótárolási stratégia"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "The password storage strategy:"
+msgstr "Jelszótárolási stratégia:"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "The password storage strategy has been changed from\n\"%s\" to \"%s\".\n Do you want to copy passwords from .pgpass to the secret storage?"
+msgstr "A jelszótárolási stratégia megváltozott:\n\"%s\" -> \"%s\".\n Átmásolja a jelszavakat a .pgpass fájlból a titkos tárolóba?"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only .pgpass"
+msgstr "Csak .pgpass"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid ".pgpass+secret storage"
+msgstr ".pgpass + titkos tároló"
+
+#: pgadmin/ui/frmOptions.xrc
+msgid "Only secret storage"
+msgstr "Csak titkos tároló"
+
+#: frm/frmOptions.cpp
+#, c-format
+msgid "Store %d Ok, skip %d."
+msgstr "Mentve: %d, kihagyva: %d."
+
+#: frm/frmQuery.cpp
+msgid "No marked cells found."
+msgstr "Nem található megjelölt cella."
